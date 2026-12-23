@@ -1,9 +1,9 @@
 :root {
-  --bg: #f3f6f4;
+  --bg: #faf8ec;
   --card: #ffffff;
-  --ink: #1b1f2a;
-  --muted: #5d6475;
-  --line: #dfe2ea;
+  --ink: #11302d;
+  --muted: #55655f;
+  --line: #dddfd2;
   --accent: #006a4d;
   --accent-ink: #ffffff;
   --warn: #b3261e;
@@ -14,12 +14,12 @@
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #12141b;
-    --card: #1b1e28;
+    --bg: #0b1916;
+    --card: #12261f;
     --ink: #eceef4;
     --muted: #a2a9ba;
-    --line: #2e3342;
-    --accent: #4fc79f;
+    --line: #28433a;
+    --accent: #7fd040;
     --accent-ink: #06231a;
     --warn: #ff8a80;
     --warn-bg: #3a1c1a;
@@ -260,3 +260,43 @@ textarea { width: 100%; background: var(--card); color: inherit; border: 1px sol
 .crs.got .nm b::before { content: '\2713  '; color: var(--ok); }
 .crs.got { color: var(--muted); }
 .crs .off { color: var(--muted); font-size: 12.5px; white-space: nowrap; }
+
+/* ---------- campus look ---------- */
+.top {
+  position: relative; overflow: hidden; border: 0; border-bottom: 5px solid #69be28;
+  background: linear-gradient(#006a4d, #0a5c46); color: #fff;
+  padding: 20px 22px 74px; align-items: flex-start;
+}
+.skyline { position: absolute; left: 0; bottom: 0; width: 100%; height: 92px; }
+.top .brand { position: relative; display: block; min-width: 0; }
+.wordmark { display: block; height: 46px; width: auto; max-width: 100%; }
+.top .tag { color: #fffae2; font-size: 14px; margin-top: 4px; }
+.top .term { position: relative; color: #fffae2; }
+.top select { background: #11302d; color: #fff; border-color: #69be28; }
+.tabs { background: #11302d; border: 0; }
+.tab { color: #cfe0d8; text-transform: uppercase; letter-spacing: .06em; font-size: 13px; font-weight: 700; }
+.tab.on { color: #fff; border-bottom-color: #69be28; }
+.tab:focus-visible { outline-color: #fff; outline-offset: -3px; }
+.panel { border-top: 4px solid #006a4d; }
+.panel h2 { text-transform: uppercase; letter-spacing: .05em; font-weight: 800; font-size: 15px; }
+.dates {
+  list-style: none; margin: 0 auto; padding: 14px 16px 0; max-width: 1280px;
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px;
+}
+.dates li { display: flex; gap: 10px; align-items: center; background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; font-size: 13.5px; font-weight: 600; line-height: 1.25; }
+.dates small { display: block; color: var(--muted); font-weight: 400; margin-top: 2px; }
+.cal { flex: none; width: 42px; text-align: center; border-radius: 7px; overflow: hidden; border: 1px solid #006a4d; background: #fff; color: #11302d; }
+.cal i { display: block; background: #006a4d; color: #fff; font-style: normal; font-size: 10.5px; text-transform: uppercase; letter-spacing: .08em; padding: 1px 0; }
+.cal b { display: block; font-size: 17px; line-height: 1.35; }
+.req .st { background: var(--bg); color: var(--muted); border: 1px solid var(--line); }
+.map { color: var(--accent); }
+@media (max-width: 640px) {
+  .top { padding: 16px 16px 66px; }
+  .wordmark { height: 38px; }
+  .dates { display: flex; overflow-x: auto; padding-bottom: 4px; }
+  .dates li { flex: 0 0 200px; }
+}
+.dates { scrollbar-width: none; }
+.dates::-webkit-scrollbar { display: none; }
+.degree .search { margin-top: 10px; }
+#majorClear { margin-top: 10px; }

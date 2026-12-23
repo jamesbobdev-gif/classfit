@@ -93,6 +93,9 @@ function isOnline(sec) {
 function roomName(room) {
   if (room === 'WEB') return 'Online';
   if (room === 'WEB_BLEND') return 'Blended (online and in person)';
+  if (/^OFF_CAM/.test(room || '')) return 'Off campus';
+  const b = buildingOf(room);
+  if (b) return `${b.name} ${b.number}`.trim();
   return room === 'TBA' ? '' : room || '';
 }
 const COMP = { LEC: 'lecture', LAB: 'lab', REC: 'recitation', SEM: 'seminar', FLD: 'field work', CLN: 'clinical', PRA: 'practicum', STU: 'studio', DIS: 'discussion' };
@@ -391,7 +394,7 @@ function renderGrid(sched, colorList) {
         if (!m.days.includes(d)) continue;
         const blk = el('div', 'blk');
         blk.style.setProperty('--c', colorOf(opt.course.id, colorList));
-        blk.append(el('b', null, opt.label), document.createTextNode(`${span(m.start, m.end)} ${m.room === 'WEB' ? 'Online' : roomName(m.room)}`));
+        blk.append(el('b', null, opt.label), document.createTextNode(`${span(m.start, m.end)} ${buildingOf(m.room) ? m.room : roomName(m.room)}`));
         blk.title = `${opt.course.id} ${opt.course.title}, section ${sec.sect}`;
         place(col, m, blk);
       }
@@ -442,6 +445,15 @@ function renderSchedule() {
     const rest = [`section ${sec.sect}`, when(sec), where(sec), instructor(sec.instr)];
     if (sec.dates && sec.dates !== usualDates) rest.push(`runs ${sec.dates}`);
     l2.append(nr, document.createTextNode(' \u00b7 ' + rest.filter(Boolean).join(' \u00b7 ')));
+    const b = sec.meets.map((m) => buildingOf(m.room)).find(Boolean);
+    if (b) {
+      const map = el('a', 'map', 'Map');
+      map.href = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${b.address}, Cleveland, OH`)}`;
+      map.target = '_blank';
+      map.rel = 'noopener';
+      map.setAttribute('aria-label', `Map to ${b.name}`);
+      l2.append(document.createTextNode(' \u00b7 '), map);
+    }
     row.append(l1, l2);
     if (opt.sections.length > 1) {
       const pick = el('select');
@@ -621,6 +633,7 @@ async function loadTerm(code) {
     }
   }
   usualDates = [...tally].sort((a, b) => b[1] - a[1])[0]?.[0] || '';
+  renderDates(data.code);
   const when = new Date(data.fetched);
   $('fresh').textContent = `${data.name} data was copied from CSU's public class search on ${when.toLocaleDateString(undefined, { month: 'long', day: 'numeric', year: 'numeric' })} at ${when.toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' })}.`;
 }
