@@ -482,7 +482,7 @@ function update(keepIndex) {
   }
   if (!keepIndex || index >= results.length) index = 0;
   $('sharedBanner').hidden = !shared;
-  document.querySelector('main').classList.toggle('shared', Boolean(shared));
+  $('scheduleView').classList.toggle('shared', Boolean(shared));
   const jump = $('jump');
   jump.hidden = Boolean(shared) || !state.picked.length || state.view !== 'schedule';
   jump.textContent = results.length
@@ -753,6 +753,7 @@ async function start() {
     state.term = data.code;
     state.picked = ids;
     state.excluded = {};
+    state.view = 'schedule';
     update();
   };
 }

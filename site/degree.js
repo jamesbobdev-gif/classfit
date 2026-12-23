@@ -305,7 +305,14 @@ async function startDegree() {
     core = null;
   }
   $('tabDegree').onclick = () => {
-    if (shared) $('editShared').click();
+    if (shared) {
+      // leave the shared schedule and reload, so this person's own saved courses come back untouched
+      shared = null;
+      state.view = 'degree';
+      save();
+      location.replace(location.pathname);
+      return;
+    }
     setView('degree');
   };
   $('tabSchedule').onclick = () => setView('schedule');
