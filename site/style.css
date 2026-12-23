@@ -1,10 +1,10 @@
 :root {
-  --bg: #f5f6fa;
+  --bg: #f3f6f4;
   --card: #ffffff;
   --ink: #1b1f2a;
   --muted: #5d6475;
   --line: #dfe2ea;
-  --accent: #3b4cca;
+  --accent: #006a4d;
   --accent-ink: #ffffff;
   --warn: #b3261e;
   --warn-bg: #fdecea;
@@ -19,8 +19,8 @@
     --ink: #eceef4;
     --muted: #a2a9ba;
     --line: #2e3342;
-    --accent: #8d9bff;
-    --accent-ink: #10121a;
+    --accent: #4fc79f;
+    --accent-ink: #06231a;
     --warn: #ff8a80;
     --warn-bg: #3a1c1a;
     --ok: #7bd69e;
@@ -39,6 +39,7 @@ h1, h2, h3, p { margin: 0; }
 button, select, input { font: inherit; color: inherit; }
 
 .top {
+  border-top: 5px solid #006a4d;
   display: flex;
   flex-wrap: wrap;
   gap: 12px;

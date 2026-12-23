@@ -1,7 +1,7 @@
 'use strict';
 
 const DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
-const PALETTE = ['#3b4cca', '#c2410c', '#0f766e', '#a21caf', '#a16207', '#0369a1', '#be123c', '#4d7c0f'];
+const PALETTE = ['#006a4d', '#c2410c', '#3b4cca', '#a21caf', '#a16207', '#0369a1', '#be123c', '#4d7c0f'];
 const STORE = 'classfit:v1';
 const MAX_RESULTS = 3000;
 const MAX_STEPS = 600000;
