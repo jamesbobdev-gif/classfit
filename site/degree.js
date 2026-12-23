@@ -1,0 +1,342 @@
+'use strict';
+// The "what you have, what you need" screen. Uses state, data, byId, el and $ from app.js.
+
+let core = null;
+let haveHit = 0;
+const openReqs = new Set();
+const NUMBER_WORDS = { one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8 };
+
+function sortIds(ids) {
+  return [...ids].sort((a, b) => a.localeCompare(b, 'en', { numeric: true }));
+}
+function titleOf(id) {
+  return byId.get(id)?.title || core?.titles?.[id] || '';
+}
+function knownSubjects() {
+  const set = new Set(Object.keys(data?.subjects || {}));
+  for (const id of Object.keys(core?.titles || {})) set.add(id.split(' ')[0]);
+  return set;
+}
+/** Course codes such as "ECN 201" or "MTH148" found in free text, limited to real CSU subjects. */
+function codesIn(text) {
+  const subjects = knownSubjects();
+  const out = [];
+  for (const m of text.matchAll(/\b([A-Z]{2,4})[ \t\u00a0]*-?[ \t\u00a0]*(\d{3}[A-Z]{0,2})\b/g)) {
+    if (!subjects.has(m[1])) continue;
+    const id = `${m[1]} ${m[2]}`;
+    if (!out.includes(id)) out.push(id);
+  }
+  return out;
+}
+
+/** Turns a pasted catalog page into requirement groups: a heading followed by the courses under it. */
+function parseRequirements(text) {
+  const groups = [];
+  let heading = '';
+  let current = null;
+  for (const raw of text.split(/\r?\n/)) {
+    const line = raw.replace(/\s+/g, ' ').trim();
+    if (!line) continue;
+    const ids = codesIn(line);
+    if (ids.length && line.length < 200) {
+      if (!current || current.from !== heading) {
+        current = { title: heading || 'Requirements', need: needFrom(heading), courses: [], from: heading, lines: 0, either: false };
+        groups.push(current);
+      }
+      for (const id of ids) if (!current.courses.includes(id)) current.courses.push(id);
+      current.lines++;
+      // "MTH 148 or MTH 181" on one line means either course will do
+      current.either = current.lines === 1 && ids.length > 1 && /\bor\b/i.test(line);
+      continue;
+    }
+    const noise = /^(credit hours?|credits?:|total|print|return to|back to top|or$|and$|\d|\(|note:)/i.test(line);
+    if (!noise && line.length <= 90 && !/[.;]$/.test(line)) heading = line;
+  }
+  return groups
+    .filter((g) => g.courses.length)
+    .map(({ title, need, courses, either }) => ({ title, need: either ? 1 : need && need < courses.length ? need : null, courses }));
+}
+function needFrom(heading) {
+  const m = /(choose|select|take|complete)\s+(?:any\s+|at least\s+)?(one|two|three|four|five|six|seven|eight|\d+)(?!\s*(credit|hour|semester))/i.exec(heading || '');
+  if (!m) return null;
+  return NUMBER_WORDS[m[2].toLowerCase()] || Number(m[2]) || null;
+}
+
+/* ---------- what is offered this term ---------- */
+
+function offering(id) {
+  const c = byId.get(id);
+  if (!c) return null;
+  const open = c.sections.filter((s) => !isFull(s)).length;
+  return { sections: c.sections.length, open };
+}
+function courseRow(id, got) {
+  const row = el('div', got ? 'crs got' : 'crs');
+  const nm = el('div', 'nm');
+  nm.append(el('b', null, id));
+  const t = titleOf(id);
+  if (t) nm.append(el('small', null, t));
+  row.append(nm);
+  if (got) return row;
+  const off = offering(id);
+  if (!off) {
+    row.append(el('span', 'off', `Not offered in ${data.name}`));
+  } else if (state.picked.includes(id)) {
+    row.append(el('span', 'off', 'In your schedule'));
+  } else {
+    const b = el('button', 'btn small', off.open ? 'Add to schedule' : 'Add (all full)');
+    b.title = `${off.sections} section${off.sections === 1 ? '' : 's'} in ${data.name}, ${off.open} with open seats`;
+    b.onclick = () => { state.picked.push(id); update(); };
+    row.append(b);
+  }
+  return row;
+}
+
+function reqBox(key, title, done, need, body) {
+  const box = el('details', done >= need ? 'req done' : 'req');
+  box.open = openReqs.has(key);
+  box.ontoggle = () => { if (box.open) openReqs.add(key); else openReqs.delete(key); };
+  const sum = el('summary');
+  sum.append(el('span', 'rt', title), el('span', 'st', done >= need ? 'Done' : `${done} of ${need}`));
+  box.append(sum, body);
+  return box;
+}
+function needPicker(max, value, onChange, allLabel) {
+  const sel = el('select');
+  const all = el('option', null, allLabel);
+  all.value = '';
+  sel.append(all);
+  for (let n = 1; n < max; n++) {
+    const o = el('option', null, String(n));
+    o.value = n;
+    sel.append(o);
+  }
+  sel.value = value ?? '';
+  sel.onchange = () => onChange(sel.value === '' ? null : Number(sel.value));
+  return sel;
+}
+
+/* ---------- rendering ---------- */
+
+function renderHave() {
+  const ul = $('haveList');
+  ul.replaceChildren();
+  for (const id of sortIds(state.have)) {
+    const li = el('li');
+    li.title = titleOf(id);
+    const x = el('button', 'x', '\u00d7');
+    x.setAttribute('aria-label', `Remove ${id}`);
+    x.onclick = () => { state.have = state.have.filter((h) => h !== id); update(); };
+    li.append(el('span', null, id), x);
+    ul.append(li);
+  }
+  $('haveCount').textContent = state.have.length
+    ? `${state.have.length} course${state.have.length === 1 ? '' : 's'} added`
+    : 'No courses added yet.';
+}
+
+function renderMajor() {
+  const host = $('majorGroups');
+  host.replaceChildren();
+  const has = state.groups.length > 0;
+  $('majorEmpty').hidden = has;
+  $('majorClear').hidden = !has;
+  let done = 0;
+  const still = [];
+  state.groups.forEach((g, i) => {
+    const got = g.courses.filter((id) => state.have.includes(id));
+    const need = g.need ?? g.courses.length;
+    if (got.length >= need) done++;
+    else still.push(...g.courses.filter((id) => !state.have.includes(id)));
+    const body = el('div', 'body');
+    const ctl = el('div', 'ctl');
+    ctl.append(
+      document.createTextNode('You need'),
+      needPicker(g.courses.length, g.need, (n) => { g.need = n; update(); }, `all ${g.courses.length}`),
+      document.createTextNode(`of these ${g.courses.length} courses`),
+    );
+    const drop = el('button', 'btn small', 'Remove group');
+    drop.onclick = () => { state.groups.splice(i, 1); update(); };
+    ctl.append(drop);
+    body.append(ctl);
+    for (const id of g.courses) body.append(courseRow(id, state.have.includes(id)));
+    host.append(reqBox(`m${i}:${g.title}`, g.title, got.length, need, body));
+  });
+  return { total: state.groups.length, done, still };
+}
+
+function renderCore() {
+  const host = $('coreGroups');
+  host.replaceChildren();
+  if (!core) { host.append(el('p', 'hint', 'Core Curriculum data could not be loaded.')); return { total: 0, done: 0, still: [] }; }
+  let done = 0;
+  const still = [];
+  for (const cat of core.categories) {
+    const got = cat.courses.filter((id) => state.have.includes(id));
+    const need = state.coreNeed[cat.code] || 1;
+    const marked = state.coreDone.includes(cat.code);
+    const count = marked ? need : got.length;
+    if (count >= need) done++;
+    const body = el('div', 'body');
+    const ctl = el('div', 'ctl');
+    const pick = needPicker(7, need, (n) => { state.coreNeed[cat.code] = n || 1; update(); }, '1');
+    pick.remove(1);
+    ctl.append(document.createTextNode('Courses needed'), pick);
+    const mark = el('button', 'btn small', marked ? 'Unmark' : 'I already covered this');
+    mark.onclick = () => {
+      state.coreDone = marked ? state.coreDone.filter((c) => c !== cat.code) : [...state.coreDone, cat.code];
+      update();
+    };
+    ctl.append(mark);
+    body.append(ctl);
+    for (const id of got) body.append(courseRow(id, true));
+    if (count < need) {
+      const offered = cat.courses.filter((id) => byId.has(id) && !state.have.includes(id));
+      still.push(...offered);
+      body.append(el('div', 'ctl', offered.length
+        ? `${offered.length} course${offered.length === 1 ? '' : 's'} in ${data.name} count toward this:`
+        : `No course in ${data.name} is tagged for this category.`));
+      for (const id of offered) body.append(courseRow(id, false));
+    }
+    host.append(reqBox(`c:${cat.code}`, cat.name, count, need, body));
+  }
+  return { total: core.categories.length, done, still };
+}
+
+function renderDegree() {
+  const onDegree = state.view === 'degree' && !shared;
+  $('degreeView').hidden = !onDegree;
+  $('scheduleView').hidden = onDegree;
+  $('tabDegree').classList.toggle('on', onDegree);
+  $('tabSchedule').classList.toggle('on', !onDegree);
+  $('tabSchedule').textContent = state.picked.length ? `Build schedule (${state.picked.length})` : 'Build schedule';
+  if (!data) return;
+  renderHave();
+  const major = renderMajor();
+  const coreStat = renderCore();
+
+  const top = $('needTop');
+  top.replaceChildren();
+  const total = major.total + coreStat.total;
+  const done = major.done + coreStat.done;
+  top.append(el('div', 'big', `What you need: ${total - done} of ${total} requirement${total === 1 ? '' : 's'} still open`));
+  const bar = el('div', 'bar');
+  const fill = el('i');
+  fill.style.width = `${total ? Math.round((done / total) * 100) : 0}%`;
+  bar.append(fill);
+  top.append(bar);
+  const bits = [];
+  if (major.total) bits.push(`Major: ${major.done} of ${major.total} groups done`);
+  else bits.push('Major: not added yet');
+  bits.push(`Core Curriculum: ${coreStat.done} of ${coreStat.total} categories covered`);
+  top.append(el('div', 'hint', bits.join(' \u00b7 ')));
+  const majorOffered = [...new Set(major.still)].filter((id) => byId.has(id));
+  if (majorOffered.length) {
+    top.append(el('div', null, `${majorOffered.length} major course${majorOffered.length === 1 ? ' you still need is' : 's you still need are'} offered in ${data.name}. Open a group below to add them to a schedule.`));
+  }
+  if (state.picked.length) {
+    const go = el('button', 'btn primary', `Build my schedule with ${state.picked.length} course${state.picked.length === 1 ? '' : 's'}`);
+    go.onclick = () => setView('schedule');
+    top.append(go);
+  }
+}
+
+/* ---------- adding what you have ---------- */
+
+function haveSearch(q) {
+  const raw = q.trim().toLowerCase();
+  if (!raw) return [];
+  const tight = raw.replace(/\s+/g, '');
+  const pool = new Map();
+  for (const c of data.courses) pool.set(c.id, c.title);
+  for (const [id, t] of Object.entries(core?.titles || {})) if (!pool.has(id)) pool.set(id, t);
+  const out = [];
+  for (const [id, title] of pool) {
+    if (state.have.includes(id)) continue;
+    const key = id.toLowerCase().replace(/\s+/g, '');
+    const rank = key.startsWith(tight) ? 0 : key.includes(tight) ? 1 : title.toLowerCase().includes(raw) ? 2 : -1;
+    if (rank >= 0) out.push({ id, title, rank });
+  }
+  out.sort((a, b) => a.rank - b.rank || a.id.localeCompare(b.id, 'en', { numeric: true }));
+  const typed = codesIn(q.toUpperCase());
+  // a course that is not offered this term can still be added by typing its full code
+  if (typed.length === 1 && !pool.has(typed[0]) && !state.have.includes(typed[0])) out.unshift({ id: typed[0], title: 'Add this course code' });
+  return out.slice(0, 12);
+}
+function renderHaveHits() {
+  const box = $('haveHits');
+  const q = $('haveQ').value;
+  box.replaceChildren();
+  box.hidden = !q.trim();
+  if (!q.trim()) return;
+  const hits = haveSearch(q);
+  if (!hits.length) { box.append(el('li', 'none', 'No match. Type the full code, such as HIS 215, to add it anyway.')); return; }
+  haveHit = Math.min(haveHit, hits.length - 1);
+  hits.forEach((h, i) => {
+    const li = el('li', i === haveHit ? 'on' : '');
+    const left = el('span');
+    left.append(el('b', null, h.id), document.createTextNode(` ${h.title}`));
+    li.append(left);
+    li.onmousedown = (e) => { e.preventDefault(); addHave([h.id]); };
+    box.append(li);
+  });
+}
+function addHave(ids) {
+  let added = 0;
+  for (const id of ids) if (!state.have.includes(id)) { state.have.push(id); added++; }
+  $('haveQ').value = '';
+  haveHit = 0;
+  renderHaveHits();
+  update();
+  return added;
+}
+function setView(view) {
+  state.view = view;
+  update(true);
+  window.scrollTo({ top: 0 });
+}
+
+async function startDegree() {
+  try {
+    core = await (await fetch('data/core.json')).json();
+  } catch (e) {
+    core = null;
+  }
+  $('tabDegree').onclick = () => {
+    if (shared) $('editShared').click();
+    setView('degree');
+  };
+  $('tabSchedule').onclick = () => setView('schedule');
+  $('haveQ').oninput = () => { haveHit = 0; renderHaveHits(); };
+  $('haveQ').onfocus = renderHaveHits;
+  $('haveQ').onblur = () => { $('haveHits').hidden = true; };
+  $('haveQ').onkeydown = (e) => {
+    const hits = haveSearch($('haveQ').value);
+    if (e.key === 'ArrowDown') { haveHit = Math.min(haveHit + 1, hits.length - 1); renderHaveHits(); e.preventDefault(); }
+    else if (e.key === 'ArrowUp') { haveHit = Math.max(haveHit - 1, 0); renderHaveHits(); e.preventDefault(); }
+    else if (e.key === 'Enter' && hits[haveHit]) { addHave([hits[haveHit].id]); e.preventDefault(); }
+  };
+  $('haveParse').onclick = () => {
+    const ids = codesIn($('haveText').value.toUpperCase());
+    const added = addHave(ids);
+    $('haveText').value = '';
+    $('haveCount').textContent = ids.length
+      ? `Found ${ids.length} course code${ids.length === 1 ? '' : 's'} and added ${added} new. Remove any you have not finished.`
+      : 'No course codes found in that text.';
+  };
+  $('majorParse').onclick = () => {
+    const groups = parseRequirements($('majorText').value);
+    if (!groups.length) {
+      $('majorText').placeholder = 'No course codes found. Copy the whole program page from the catalog and paste it here.';
+      $('majorText').value = '';
+      return;
+    }
+    state.groups = groups;
+    $('majorText').value = '';
+    update();
+  };
+  $('majorClear').onclick = () => { state.groups = []; update(); };
+  renderDegree();
+}
+
+startDegree();

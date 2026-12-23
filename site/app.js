@@ -32,6 +32,12 @@ const state = {
   excluded: {},
   prefs: { earliest: null, latest: null, daysOff: [], mode: 'any', full: false, sort: 'days' },
   blocks: [],
+  view: 'degree',
+  have: [], // completed course ids
+  program: '',
+  groups: [], // major requirement groups pasted from the catalog
+  coreNeed: {},
+  coreDone: [],
 };
 
 /* ---------- formatting ---------- */
@@ -466,7 +472,7 @@ function update(keepIndex) {
   $('sharedBanner').hidden = !shared;
   document.querySelector('main').classList.toggle('shared', Boolean(shared));
   const jump = $('jump');
-  jump.hidden = Boolean(shared) || !state.picked.length;
+  jump.hidden = Boolean(shared) || !state.picked.length || state.view !== 'schedule';
   jump.textContent = results.length
     ? `See ${results.length}${truncated ? '+' : ''} schedule${results.length === 1 ? '' : 's'} \u2193`
     : 'No schedules fit yet \u2193';
@@ -481,6 +487,7 @@ function update(keepIndex) {
     else renderProblem(lists);
   }
   if (results.length) renderSchedule();
+  if (typeof renderDegree === 'function') renderDegree();
 }
 
 /* ---------- search ---------- */
@@ -546,6 +553,12 @@ function restore() {
     state.excluded = s.excluded || {};
     Object.assign(state.prefs, s.prefs || {});
     state.blocks = Array.isArray(s.blocks) ? s.blocks : [];
+    state.view = s.view === 'schedule' ? 'schedule' : 'degree';
+    state.have = Array.isArray(s.have) ? s.have : [];
+    state.program = s.program || '';
+    state.groups = Array.isArray(s.groups) ? s.groups : [];
+    state.coreNeed = s.coreNeed || {};
+    state.coreDone = Array.isArray(s.coreDone) ? s.coreDone : [];
   } catch (e) { /* ignore a damaged save */ }
 }
 function readHash() {

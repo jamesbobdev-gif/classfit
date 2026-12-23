@@ -228,3 +228,34 @@ main.shared .banner { margin: 0; }
 .jump.bad { background: var(--warn); color: var(--card); }
 @media (min-width: 920px) { .jump { display: none; } }
 @media (max-width: 919px) { footer { padding-bottom: 76px; } }
+
+.tabs { display: flex; gap: 4px; padding: 0 18px; background: var(--card); border-bottom: 1px solid var(--line); }
+.tab { border: 0; background: none; padding: 11px 14px; cursor: pointer; color: var(--muted); border-bottom: 3px solid transparent; font-weight: 600; }
+.tab.on { color: var(--ink); border-bottom-color: var(--accent); }
+@media (min-width: 920px) { main.degree { grid-template-columns: 360px 1fr; } }
+textarea { width: 100%; background: var(--card); color: inherit; border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; font: inherit; margin: 8px 0; resize: vertical; }
+.degree h2:not(:first-child) { margin-top: 24px; }
+.degree a { color: var(--accent); }
+.haveList { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.haveList li { display: flex; align-items: center; gap: 2px; background: var(--bg); border-radius: 999px; padding: 2px 4px 2px 11px; font-size: 13px; }
+.haveList .x { width: 24px; height: 24px; font-size: 15px; }
+.degree .summary { text-align: left; margin: 10px 0 0; }
+.needTop { background: var(--bg); border-radius: 10px; padding: 12px 14px; margin-bottom: 16px; display: grid; gap: 8px; }
+.needTop .big { font-size: 16px; font-weight: 600; }
+.bar { height: 8px; border-radius: 99px; background: var(--line); overflow: hidden; }
+.bar i { display: block; height: 100%; background: var(--ok); }
+.req { border: 1px solid var(--line); border-radius: 10px; margin-top: 8px; }
+.req > summary { padding: 9px 12px; cursor: pointer; display: flex; gap: 10px; align-items: center; justify-content: space-between; list-style: none; }
+.req > summary::-webkit-details-marker { display: none; }
+.req .rt { font-weight: 600; min-width: 0; }
+.req .st { font-size: 12.5px; white-space: nowrap; border-radius: 99px; padding: 2px 9px; background: var(--warn-bg); color: var(--warn); }
+.req.done .st { background: transparent; color: var(--ok); border: 1px solid var(--ok); }
+.req .body { padding: 0 12px 10px; display: grid; gap: 6px; }
+.req .ctl { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 13px; color: var(--muted); }
+.req .ctl select { min-height: 30px; padding: 2px 6px; }
+.crs { display: flex; gap: 8px; align-items: center; justify-content: space-between; font-size: 14px; padding: 3px 0; border-top: 1px dashed var(--line); }
+.crs .nm { min-width: 0; }
+.crs .nm small { color: var(--muted); display: block; }
+.crs.got .nm b::before { content: '\2713  '; color: var(--ok); }
+.crs.got { color: var(--muted); }
+.crs .off { color: var(--muted); font-size: 12.5px; white-space: nowrap; }

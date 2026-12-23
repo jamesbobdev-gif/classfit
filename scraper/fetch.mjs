@@ -106,7 +106,47 @@ async function copyTerm(term) {
   return { code, name, courses: courses.length, sections };
 }
 
+/** Which courses satisfy each Core Curriculum category, merged over every term CampusNet lists. */
+async function copyCore() {
+  const cats = new Map();
+  const titles = {};
+  for (const term of listedTerms) {
+    const t = encodeURIComponent(term);
+    const xml = await withRetry(
+      () => get(`${AJAX}&function=getCoreCurriculumDetailOptions&term=${t}&acad=UGRD&sid=${Math.random()}`),
+      `core list ${term}`,
+    );
+    const found = [...xml.matchAll(/<COCU>([^<]*)<\/COCU>\s*<COCUDescr>([^<]*)<\/COCUDescr>/g)];
+    for (const [, code, descr] of found) {
+      const name = descr.replace(/&amp;/g, '&').replace(/\s*-\s*(Core|SPAC|WAC)\s*$/, '').trim();
+      if (!cats.has(code)) cats.set(code, { code, name, courses: new Set() });
+      await sleep(PAUSE_MS);
+      const res = await withRetry(
+        () =>
+          get(
+            `${AJAX}&function=getClasessResults&termVal=${t}&acadVal=UGRD&location=COCU&subject=&locations=${encodeURIComponent(code)}` +
+              `&mon=N&tue=N&wed=N&thu=N&fri=N&sat=N&sun=N&incl=N&sid=${Math.random()}`,
+          ),
+        `core ${code} ${term}`,
+      );
+      for (const c of parseClasses(res)) {
+        cats.get(code).courses.add(c.id);
+        titles[c.id] = c.title;
+      }
+    }
+  }
+  const categories = [...cats.values()].map((c) => ({ ...c, courses: [...c.courses].sort((a, b) => a.localeCompare(b, 'en', { numeric: true })) }));
+  if (categories.filter((c) => c.courses.length).length < 5) throw new Error('too few core categories');
+  fs.mkdirSync(OUT, { recursive: true });
+  fs.writeFileSync(path.join(OUT, 'core.json'), JSON.stringify({ fetched: new Date().toISOString(), categories, titles }));
+  console.log(`Core Curriculum: ${categories.map((c) => `${c.code} ${c.courses.length}`).join(', ')}`);
+}
+
 await openSession();
+if (process.argv[2] === '--core-only') {
+  await copyCore();
+  process.exit(0);
+}
 let terms = process.argv.slice(2);
 if (!terms.length) {
   terms = [...listedTerms].sort((a, b) => parseInt(b, 10) - parseInt(a, 10)).slice(0, 2);
@@ -132,4 +172,9 @@ const size = (x) => fs.statSync(path.join(OUT, `${x.code}.json`)).size;
 index.sort((a, b) => size(b) - size(a));
 fs.mkdirSync(OUT, { recursive: true });
 fs.writeFileSync(indexFile, JSON.stringify(index));
+try {
+  await copyCore();
+} catch (err) {
+  console.error(`Skipped Core Curriculum: ${err.message}`);
+}
 if (!saved) process.exit(1);

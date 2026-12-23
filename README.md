@@ -1,6 +1,6 @@
 # ClassFit
 
-An unofficial schedule builder for Cleveland State University students. Pick your courses, set your rules, and see every schedule that fits. No login.
+An unofficial degree tracker and schedule builder for Cleveland State University students. Add what you have finished, see what you still need, and build a schedule from what is offered. No login.
 
 Not affiliated with or endorsed by Cleveland State University. Always confirm sections and seats in CampusNet before registering.
 

@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ClassFit: schedule builder for Cleveland State students</title>
-<meta name="description" content="Pick your courses and see every schedule that fits. Unofficial, no login.">
+<title>ClassFit: degree tracker and schedule builder for Cleveland State students</title>
+<meta name="description" content="See what you have, what you still need, and every schedule that fits. Unofficial, no login.">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -13,7 +13,7 @@
     <span class="logo" aria-hidden="true"></span>
     <div>
       <h1>ClassFit</h1>
-      <p class="tag">Unofficial schedule builder for Cleveland State students</p>
+      <p class="tag">Unofficial degree tracker and schedule builder for Cleveland State students</p>
     </div>
   </div>
   <label class="term">Term
@@ -21,7 +21,48 @@
   </label>
 </header>
 
-<main>
+<nav class="tabs" aria-label="Sections">
+  <button id="tabDegree" class="tab">My degree</button>
+  <button id="tabSchedule" class="tab">Build schedule</button>
+</nav>
+
+<main id="degreeView" class="degree" hidden>
+  <section class="panel">
+    <h2>What you have</h2>
+    <p class="hint">Add the courses you have finished or are taking now. Nothing leaves your device.</p>
+    <div class="search">
+      <input id="haveQ" type="search" placeholder="Add a course, such as ENG 101" autocomplete="off" aria-label="Add a completed course">
+      <ul id="haveHits" class="hits" hidden></ul>
+    </div>
+    <details class="busy" id="pasteHave">
+      <summary>Paste your transcript or degree audit instead</summary>
+      <p class="hint">Copy the text of your unofficial transcript or audit and paste it here. ClassFit picks out the course codes.</p>
+      <textarea id="haveText" rows="5" placeholder="Paste here"></textarea>
+      <button id="haveParse" class="btn small">Find my courses</button>
+    </details>
+    <p id="haveCount" class="summary"></p>
+    <ul id="haveList" class="haveList"></ul>
+  </section>
+
+  <section class="panel">
+    <div id="needTop" class="needTop"></div>
+
+    <h2>Your major</h2>
+    <div id="majorEmpty">
+      <p class="hint">CSU's catalog can't be read automatically, so bring your major in yourself, once: open your program in the <a href="https://catalog.csuohio.edu/" target="_blank" rel="noopener">CSU catalog</a>, select the whole page, copy, and paste it below.</p>
+      <textarea id="majorText" rows="5" placeholder="Paste your program's requirements page here"></textarea>
+      <button id="majorParse" class="btn primary">Read my requirements</button>
+    </div>
+    <div id="majorGroups"></div>
+    <button id="majorClear" class="btn small" hidden>Remove these requirements</button>
+
+    <h2>Core Curriculum</h2>
+    <p class="hint">Each category is counted as covered by one course unless you change the number. Your official audit in Stellic has the exact rules for your catalog year.</p>
+    <div id="coreGroups"></div>
+  </section>
+</main>
+
+<main id="scheduleView">
   <section class="panel" id="setup">
     <div id="sharedBanner" class="banner" hidden>
       <span>You are viewing a shared schedule.</span>
@@ -108,8 +149,9 @@
 <button id="jump" class="jump" hidden></button>
 
 <footer>
-  <p><strong>Unofficial.</strong> Not affiliated with or endorsed by Cleveland State University. <span id="fresh"></span> Seats change quickly, so confirm in CampusNet before you register.</p>
+  <p><strong>Unofficial.</strong> ClassFit cannot see your CSU record, so treat it as a planning aid; your official degree audit is in Stellic. Not affiliated with or endorsed by Cleveland State University. <span id="fresh"></span> Seats change quickly, so confirm in CampusNet before you register.</p>
 </footer>
 <script src="app.js"></script>
+<script src="degree.js"></script>
 </body>
 </html>
