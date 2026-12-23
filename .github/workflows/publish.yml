@@ -47,6 +47,10 @@ jobs:
       - name: Copy fresh data from CSU's public class search
         run: node scraper/fetch.mjs || echo "::warning::Refresh failed; publishing the last good copy."
 
+      # Browsers keep old files for a while; a version tag makes them load styles and scripts that match the page.
+      - name: Version the styles and scripts
+        run: sed -i -E "s/(href|src)=\"([a-z]+\.(css|js))\"/\1=\"\2?v=${GITHUB_SHA::8}\"/" site/index.html
+
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site
