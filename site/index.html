@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ClassFit: schedule builder for Cleveland State students</title>
+<meta name="description" content="Pick your courses and see every schedule that fits. Unofficial, no login.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <span class="logo" aria-hidden="true"></span>
+    <div>
+      <h1>ClassFit</h1>
+      <p class="tag">Unofficial schedule builder for Cleveland State students</p>
+    </div>
+  </div>
+  <label class="term">Term
+    <select id="term"></select>
+  </label>
+</header>
+
+<main>
+  <section class="panel" id="setup">
+    <div id="sharedBanner" class="banner" hidden>
+      <span>You are viewing a shared schedule.</span>
+      <button id="editShared" class="btn small">Edit it</button>
+    </div>
+
+    <h2><span class="step">1</span> Pick your courses</h2>
+    <div class="search">
+      <input id="q" type="search" placeholder="Try ECN 201 or accounting" autocomplete="off" aria-label="Search courses">
+      <ul id="hits" class="hits" hidden></ul>
+    </div>
+    <ul id="picked" class="picked"></ul>
+    <p id="pickedEmpty" class="hint">Add the courses you plan to take. Sections, times and seats are filled in for you.</p>
+
+    <h2><span class="step">2</span> Set your rules</h2>
+    <div class="rules">
+      <label>No classes before
+        <select id="earliest"></select>
+      </label>
+      <label>Done by
+        <select id="latest"></select>
+      </label>
+      <label>Class type
+        <select id="mode">
+          <option value="any">In person or online</option>
+          <option value="inperson">In person only</option>
+          <option value="online">Online only</option>
+        </select>
+      </label>
+      <label>Rank by
+        <select id="sort">
+          <option value="days">Fewest days on campus</option>
+          <option value="gaps">Shortest gaps</option>
+          <option value="late">Latest mornings</option>
+          <option value="early">Earliest finish</option>
+        </select>
+      </label>
+    </div>
+    <fieldset class="days">
+      <legend>Days off</legend>
+      <div id="daysOff" class="chips"></div>
+    </fieldset>
+    <label class="check"><input type="checkbox" id="full"> Include full sections</label>
+
+    <details class="busy">
+      <summary>Block out work or other busy times</summary>
+      <div class="busyForm">
+        <div id="busyDays" class="chips"></div>
+        <div class="busyTimes">
+          <label>From <input type="time" id="busyStart" value="13:00"></label>
+          <label>To <input type="time" id="busyEnd" value="17:00"></label>
+          <button id="busyAdd" class="btn small">Add</button>
+        </div>
+      </div>
+      <ul id="busyList" class="busyList"></ul>
+    </details>
+  </section>
+
+  <section class="panel" id="results">
+    <div id="empty" class="empty">
+      <h2>Your schedules appear here</h2>
+      <p>Add a course on the left to begin. Every combination that avoids time conflicts is worked out instantly.</p>
+    </div>
+    <div id="problem" class="problem" hidden></div>
+    <div id="found" hidden>
+      <div class="pager">
+        <button id="prev" class="btn" aria-label="Previous schedule">&lsaquo;</button>
+        <div class="count"><strong id="pos"></strong><span id="total"></span></div>
+        <button id="next" class="btn" aria-label="Next schedule">&rsaquo;</button>
+      </div>
+      <p id="summary" class="summary"></p>
+      <div id="grid" class="grid"></div>
+      <div id="untimed" class="untimed"></div>
+      <h3>Sections in this schedule</h3>
+      <div id="list" class="list"></div>
+      <div class="actions">
+        <button id="copyNrs" class="btn primary">Copy class numbers</button>
+        <button id="share" class="btn">Copy share link</button>
+        <span id="toast" class="toast" role="status"></span>
+      </div>
+    </div>
+  </section>
+</main>
+<button id="jump" class="jump" hidden></button>
+
+<footer>
+  <p><strong>Unofficial.</strong> Not affiliated with or endorsed by Cleveland State University. <span id="fresh"></span> Seats change quickly, so confirm in CampusNet before you register.</p>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>

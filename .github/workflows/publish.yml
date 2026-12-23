@@ -1,0 +1,54 @@
+name: Refresh course data and publish
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '23 * * * *' # every hour
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/configure-pages@v5
+        id: pages
+
+      # Start from the data the live site already has, so a failed refresh keeps the last good copy.
+      - name: Keep last good data
+        env:
+          LIVE: ${{ steps.pages.outputs.base_url }}
+        run: |
+          if curl -fsS "$LIVE/data/terms.json" -o /tmp/terms.json; then
+            for code in $(node -e 'for (const t of JSON.parse(require("fs").readFileSync("/tmp/terms.json","utf8"))) if (/^\d+$/.test(t.code)) console.log(t.code)'); do
+              curl -fsS "$LIVE/data/$code.json" -o "/tmp/$code.json" && node -e 'JSON.parse(require("fs").readFileSync(process.argv[1],"utf8"))' "/tmp/$code.json" && cp "/tmp/$code.json" "site/data/$code.json"
+            done
+            cp /tmp/terms.json site/data/terms.json
+          else
+            echo "No live data yet; using the copy in the repository."
+          fi
+
+      - name: Copy fresh data from CSU's public class search
+        run: node scraper/fetch.mjs || echo "::warning::Refresh failed; publishing the last good copy."
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - uses: actions/deploy-pages@v4
+        id: deploy
