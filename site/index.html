@@ -2,37 +2,42 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="theme-color" content="#11302d">
+<meta name="theme-color" content="#006a4d">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ClassFit: degree tracker and schedule builder for Cleveland State students</title>
 <meta name="description" content="See what you have, what you still need, and every schedule that fits. Unofficial, no login.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500;600;700&family=Krona+One&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header class="top">
-  <svg class="skyline" viewBox="0 0 1440 140" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-    <g fill="#0b4a39"><rect x="0" y="88" width="70" height="52"/><rect x="80" y="66" width="46" height="74"/><rect x="134" y="94" width="60" height="46"/><rect x="205" y="52" width="40" height="88"/><rect x="255" y="82" width="72" height="58"/><rect x="340" y="70" width="50" height="70"/><rect x="400" y="96" width="84" height="44"/><rect x="500" y="48" width="44" height="92"/><rect x="556" y="84" width="66" height="56"/><rect x="640" y="62" width="52" height="78"/><rect x="705" y="92" width="80" height="48"/><rect x="800" y="56" width="42" height="84"/><rect x="852" y="86" width="70" height="54"/><rect x="935" y="68" width="48" height="72"/><rect x="995" y="94" width="86" height="46"/><rect x="1095" y="54" width="50" height="86"/><rect x="1155" y="80" width="70" height="60"/><rect x="1235" y="64" width="46" height="76"/><rect x="1290" y="90" width="70" height="50"/><rect x="1370" y="72" width="60" height="68"/><path d="M694 140V52h8V34h8V20h6V2h3v18h6v14h8v18h8v88z"/></g>
-    <g fill="#06231f"><rect x="20" y="100" width="58" height="40"/><rect x="96" y="78" width="38" height="62"/><rect x="150" y="106" width="74" height="34"/><rect x="238" y="86" width="52" height="54"/><rect x="306" y="102" width="60" height="38"/><rect x="384" y="68" width="34" height="72"/><rect x="430" y="100" width="78" height="40"/><rect x="530" y="82" width="52" height="58"/><rect x="600" y="106" width="30" height="34"/><rect x="660" y="74" width="64" height="66"/><rect x="742" y="96" width="40" height="44"/><rect x="800" y="104" width="76" height="36"/><rect x="894" y="70" width="36" height="70"/><rect x="944" y="98" width="66" height="42"/><rect x="1030" y="80" width="54" height="60"/><rect x="1100" y="104" width="84" height="36"/><rect x="1200" y="72" width="40" height="68"/><rect x="1256" y="98" width="70" height="42"/><rect x="1342" y="82" width="46" height="58"/><rect x="1396" y="104" width="50" height="36"/></g><path fill="#fffae2" opacity=".6" d="M27 119h4v5h-4zM47 119h4v5h-4zM67 119h4v5h-4zM103 86h4v5h-4zM123 86h4v5h-4zM113 108h4v5h-4zM103 130h4v5h-4zM123 130h4v5h-4zM167 125h4v5h-4zM187 125h4v5h-4zM207 125h4v5h-4zM245 94h4v5h-4zM265 94h4v5h-4zM255 116h4v5h-4zM275 116h4v5h-4zM313 121h4v5h-4zM333 121h4v5h-4zM353 121h4v5h-4zM401 76h4v5h-4zM391 98h4v5h-4zM401 120h4v5h-4zM437 119h4v5h-4zM457 119h4v5h-4zM477 119h4v5h-4zM497 119h4v5h-4zM537 90h4v5h-4zM557 90h4v5h-4zM547 112h4v5h-4zM567 112h4v5h-4zM617 125h4v5h-4zM667 82h4v5h-4zM687 82h4v5h-4zM707 82h4v5h-4zM677 104h4v5h-4zM697 104h4v5h-4zM667 126h4v5h-4zM687 126h4v5h-4zM707 126h4v5h-4zM749 115h4v5h-4zM769 115h4v5h-4zM807 112h4v5h-4zM827 112h4v5h-4zM847 112h4v5h-4zM867 112h4v5h-4zM901 89h4v5h-4zM921 89h4v5h-4zM911 111h4v5h-4zM951 106h4v5h-4zM971 106h4v5h-4zM991 106h4v5h-4zM961 128h4v5h-4zM981 128h4v5h-4zM1001 128h4v5h-4zM1037 99h4v5h-4zM1057 99h4v5h-4zM1047 121h4v5h-4zM1067 121h4v5h-4zM1107 112h4v5h-4zM1127 112h4v5h-4zM1147 112h4v5h-4zM1167 112h4v5h-4zM1207 91h4v5h-4zM1227 91h4v5h-4zM1217 113h4v5h-4zM1263 106h4v5h-4zM1283 106h4v5h-4zM1303 106h4v5h-4zM1273 128h4v5h-4zM1293 128h4v5h-4zM1313 128h4v5h-4zM1359 101h4v5h-4zM1379 101h4v5h-4zM1349 123h4v5h-4zM1369 123h4v5h-4zM1403 112h4v5h-4zM1423 112h4v5h-4z"/>
-  </svg>
-  <div class="brand">
-    <h1><svg class="wordmark" viewBox="-3 -3 115 22" role="img" aria-label="ClassFit"><defs><g id="wm" fill="none" stroke-width="3.6" stroke-linejoin="miter"><g transform="translate(0)"><polyline points="10,4.5 10,2.5 7.5,0 2.5,0 0,2.5 0,11.5 2.5,14 7.5,14 10,11.5 10,9.5"/></g><g transform="translate(15.5)"><polyline points="0,-1.7 0,14 9,14"/></g><g transform="translate(29.5)"><polyline points="0,15.7 0,2.5 2.5,0 7.5,0 10,2.5 10,15.7"/><polyline points="0,8.5 10,8.5"/></g><g transform="translate(45)"><polyline points="10,4 10,2.5 7.5,0 2.5,0 0,2.5 0,4.7 2.3,7 7.7,7 10,9.3 10,11.5 7.5,14 2.5,14 0,11.5 0,10"/></g><g transform="translate(60.5)"><polyline points="10,4 10,2.5 7.5,0 2.5,0 0,2.5 0,4.7 2.3,7 7.7,7 10,9.3 10,11.5 7.5,14 2.5,14 0,11.5 0,10"/></g><g transform="translate(76)"><polyline points="10,0 0,0 0,15.7"/><polyline points="0,7 8,7"/></g><g transform="translate(91.5)"><polyline points="0,-1.7 0,15.7"/></g><g transform="translate(97)"><polyline points="0,0 12,0"/><polyline points="6,0 6,15.7"/></g></g></defs><use href="#wm" x="1.3" y="1.3" stroke="#69be28"/><use href="#wm" stroke="#fff"/></svg></h1>
-    <p class="tag">Unofficial degree tracker and schedule builder for Cleveland State students</p>
+  <div class="bar1">
+    <a class="wordmark" href="./">ClassFit</a>
+    <p class="tag">Unofficial, for Cleveland<br>State students</p>
   </div>
-  <label class="term">Term
-    <select id="term"></select>
-  </label>
+  <div class="bar2">
+    <label class="term"><span>Term</span> <select id="term"></select></label>
+    <nav class="tabs" aria-label="Sections">
+      <button id="tabDegree" class="tab">My degree</button>
+      <button id="tabSchedule" class="tab">Build schedule</button>
+    </nav>
+  </div>
 </header>
 
-<nav class="tabs" aria-label="Sections">
-  <button id="tabDegree" class="tab">My degree</button>
-  <button id="tabSchedule" class="tab">Build schedule</button>
-</nav>
+<div class="hero">
+  <div class="heroCard">
+    <h1 id="heroTitle">Know what you need. Plan what’s next.</h1>
+    <button id="heroGo" class="btn lime">Build a schedule</button>
+  </div>
+</div>
 <ul id="dates" class="dates" aria-label="Key semester dates" hidden></ul>
 
 <main id="degreeView" class="degree" hidden>
   <section class="panel">
     <h2>What you have</h2>
-    <p class="hint">Add the courses you have finished or are taking now. Nothing leaves your device.</p>
+    <p class="hint">Add the courses you have finished or are taking now. Your courses stay on your device.</p>
     <div class="search">
       <input id="haveQ" type="search" placeholder="Add a course, such as ENG 101" autocomplete="off" aria-label="Add a completed course">
       <ul id="haveHits" class="hits" hidden></ul>

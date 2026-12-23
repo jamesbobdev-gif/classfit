@@ -207,6 +207,8 @@ function renderDegree() {
   const onDegree = state.view === 'degree' && !shared;
   $('degreeView').hidden = !onDegree;
   $('scheduleView').hidden = onDegree;
+  $('heroTitle').textContent = shared ? 'A schedule shared with you' : onDegree ? "Know what you need. Plan what’s next." : 'Every schedule that fits your life';
+  $('heroGo').textContent = onDegree ? 'Build a schedule' : 'See my degree';
   $('tabDegree').classList.toggle('on', onDegree);
   $('tabSchedule').classList.toggle('on', !onDegree);
   $('tabSchedule').textContent = state.picked.length ? `Build schedule (${state.picked.length})` : 'Build schedule';
@@ -307,6 +309,7 @@ async function startDegree() {
     setView('degree');
   };
   $('tabSchedule').onclick = () => setView('schedule');
+  $('heroGo').onclick = () => $(state.view === 'degree' && !shared ? 'tabSchedule' : 'tabDegree').click();
   $('haveQ').oninput = () => { haveHit = 0; renderHaveHits(); };
   $('haveQ').onfocus = renderHaveHits;
   $('haveQ').onblur = () => { $('haveHits').hidden = true; };
