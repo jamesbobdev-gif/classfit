@@ -296,7 +296,7 @@ async function pickMajor(name) {
     a.href = m.map;
     a.target = '_blank';
     a.rel = 'noopener';
-    msg.append(document.createTextNode('ClassFit has not added this major yet. '), a, document.createTextNode(', copy its text, and paste it below.'));
+    msg.append(document.createTextNode('Not added yet. '), a, document.createTextNode(' and paste its text below.'));
     $('pasteMajor').open = true;
     return;
   }

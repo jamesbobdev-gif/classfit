@@ -610,10 +610,8 @@ function daysOffWarning() {
   if (state.prefs.mode === 'online' || ![0, 1, 2, 3, 4].every((d) => off.includes(d))) return null;
   const all = off.length === DAYS.length;
   const box = el('div', 'problem daysWarn');
-  const left = state.prefs.mode === 'inperson'
-    ? (all ? 'no in-person class can fit' : 'only weekend classes can fit')
-    : (all ? 'only online classes with no set meeting time can fit' : 'only weekend classes and online classes with no set meeting time can fit');
-  box.append(el('p', null, `You marked ${all ? 'every day' : 'every weekday'} as a day off, so ${left}. Days off are days you can\u2019t have class.`));
+  const left = state.prefs.mode === 'inperson' ? (all ? 'No classes' : 'Only weekend classes') : (all ? 'Only online classes' : 'Only weekend and online classes');
+  box.append(el('p', null, `${all ? 'Every day' : 'Every weekday'} is marked off. ${left} can fit.`));
   const clear = el('button', 'btn small', 'Clear days off');
   clear.type = 'button';
   clear.onclick = () => { state.prefs.daysOff = []; syncControls(); update(); };
@@ -660,7 +658,7 @@ async function loadTerm(code) {
   usualDates = [...tally].sort((a, b) => b[1] - a[1])[0]?.[0] || '';
   renderDates(data.code);
   const when = new Date(data.fetched);
-  $('fresh').textContent = `${data.name} data was copied from CSU's public class search on ${when.toLocaleDateString(undefined, { month: 'long', day: 'numeric', year: 'numeric' })} at ${when.toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' })}.`;
+  $('fresh').textContent = `${data.name} data from CSU's public class search, ${when.toLocaleDateString(undefined, { month: 'long', day: 'numeric', year: 'numeric' })}, ${when.toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' })}.`;
 }
 
 function chipRow(host, name) {

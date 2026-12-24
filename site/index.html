@@ -37,14 +37,13 @@
 <main id="degreeView" class="degree" hidden>
   <section class="panel">
     <h2>What you have</h2>
-    <p class="hint">Add the courses you have finished or are taking now. Your courses stay on your device.</p>
+    <p class="hint">Finished or taking now. Saved only on this device.</p>
     <div class="search">
       <input id="haveQ" type="search" placeholder="Add a course, such as ENG 101" autocomplete="off" aria-label="Add a completed course">
       <ul id="haveHits" class="hits" hidden></ul>
     </div>
     <details class="busy" id="pasteHave">
-      <summary>Paste your transcript or degree audit instead</summary>
-      <p class="hint">Copy the text of your unofficial transcript or audit and paste it here. ClassFit picks out the course codes.</p>
+      <summary>Paste a transcript or audit</summary>
       <textarea id="haveText" rows="5" placeholder="Paste here"></textarea>
       <button id="haveParse" class="btn small">Find my courses</button>
     </details>
@@ -61,8 +60,8 @@
       <label class="pickMajor"><span>Pick your major</span> <select id="majorPick"><option value="">Choose a major</option></select></label>
       <p id="majorMsg" class="hint" role="status"></p>
       <details class="busy" id="pasteMajor">
-        <summary>Paste your requirements instead</summary>
-        <p class="hint">Open your degree map or your program in the <a href="https://catalog.csuohio.edu/" target="_blank" rel="noopener">CSU catalog</a>, select everything, copy, and paste it below. Check the groups ClassFit makes against the original.</p>
+        <summary>Paste requirements instead</summary>
+        <p class="hint">Copy your program page from the <a href="https://catalog.csuohio.edu/" target="_blank" rel="noopener">CSU catalog</a>, then check the result against it.</p>
         <textarea id="majorText" rows="5" placeholder="Paste your requirements here"></textarea>
         <button id="majorParse" class="btn primary">Read my requirements</button>
       </details>
@@ -72,7 +71,7 @@
     <button id="majorClear" class="btn small" hidden>Change major</button>
 
     <h2>Core Curriculum</h2>
-    <p class="hint">Each category starts at one course, or at the number on your major's degree map, and you can change it. Your official audit in Stellic has the exact rules for your catalog year.</p>
+    <p class="hint">Check the counts against your audit in Stellic.</p>
     <div id="coreGroups"></div>
   </section>
 </main>
@@ -90,7 +89,7 @@
       <ul id="hits" class="hits" hidden></ul>
     </div>
     <ul id="picked" class="picked"></ul>
-    <p id="pickedEmpty" class="hint">Add the courses you plan to take. Sections, times and seats are filled in for you.</p>
+    <p id="pickedEmpty" class="hint">Add the courses you want to take.</p>
 
     <h2><span class="step">2</span> Set your rules</h2>
     <div class="rules">
@@ -124,7 +123,7 @@
     <label class="check"><input type="checkbox" id="full"> Include full sections</label>
 
     <details class="busy">
-      <summary>Block out work or other busy times</summary>
+      <summary>Add work or busy times</summary>
       <div class="busyForm">
         <div id="busyDays" class="chips"></div>
         <div class="busyTimes">
@@ -140,7 +139,7 @@
   <section class="panel" id="results">
     <div id="empty" class="empty">
       <h2>Your schedules appear here</h2>
-      <p>Add a course on the left to begin. Every combination that avoids time conflicts is worked out instantly.</p>
+      <p>Add a course to begin.</p>
     </div>
     <div id="problem" class="problem" hidden></div>
     <div id="found" hidden>
@@ -165,7 +164,7 @@
 <button id="jump" class="jump" hidden></button>
 
 <footer>
-  <p><strong>Unofficial.</strong> ClassFit cannot see your CSU record, so treat it as a planning aid; your official degree audit is in Stellic. Not affiliated with or endorsed by Cleveland State University. <span id="fresh"></span> Seats change quickly, so confirm in CampusNet before you register.</p>
+  <p><strong>Unofficial.</strong> Not affiliated with or endorsed by Cleveland State University. Check your audit in Stellic, and confirm seats in CampusNet before you register. <span id="fresh"></span></p>
   <p class="credit">Banner photo: <a href="https://commons.wikimedia.org/wiki/File:Downtown_Cleveland_-_Cleveland,_Ohio_Skyline_(8754499666).jpg" target="_blank" rel="noopener">Downtown Cleveland skyline</a> by Erik Drost, <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener">CC BY 2.0</a>, cropped and darkened.</p>
 </footer>
 <script src="campus.js"></script>

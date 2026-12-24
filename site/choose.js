@@ -98,7 +98,7 @@ function eligible(id, have, credits, sameTerm = []) {
   const rest = text.replace(/,?\s*\bor\s+(?:the\s+)?(?:permission|consent|approval|equivalent|instructor|department)[^,;.]*/gi, '');
   if (/permission|consent|approval|honors/i.test(rest)) return { ok: 'no', why: `Needs approval: ${text}` };
   if (!enough || implied || mixed || /one other|any two|two college|math course|major|GPA|admi(?:ssion|tted)|department|restricted|only|placement|\bscore/i.test(rest)) {
-    return { ok: 'check', why: `Check that you meet this: ${text}` };
+    return { ok: 'check', why: `Check: ${text}` };
   }
   return { ok: 'yes' };
 }
@@ -251,7 +251,7 @@ function pickClasses(goal, most, keep, skip) {
     if (!canFit([...chosen.filter((x) => !stuck.includes(x)), ...bundle])) { blocked[id] = blocked[id] || noFit(bundle); return false; }
     for (const b of bundle) {
       chosen.push(b);
-      why[b] = { label: slot.label, kind: slot.kind, note, opens: unlocks(b, neededIds).slice(0, 3), alone: b === id ? '' : id };
+      why[b] = { label: slot.label, kind: slot.kind, note, alone: b === id ? '' : id };
     }
     total += sumCredits(bundle);
     return true;
@@ -323,14 +323,12 @@ function renderChoose() {
   const plan = state.plan;
   const mine = plan.ran === data.code ? state.picked.filter((id) => plan.why[id]) : [];
   box.append(el('h2', null, 'Choose my classes'));
-  const note = el('p', 'hint', `ClassFit picks ${data.name} classes that count toward what you still need, that you can take, and that fit together.`);
-  box.append(note);
   if (!Object.keys(details).length) {
-    box.append(el('p', 'hint', 'Credits and prerequisites could not be loaded, so classes can’t be chosen right now. Please reload the page.'));
+    box.append(el('p', 'hint', 'Course details could not be loaded. Please reload the page.'));
     return;
   }
   const row = el('div', 'chooseRow');
-  const lab = el('label', null, 'Credits to take ');
+  const lab = el('label', null, 'Credits ');
   const sel = el('select');
   for (const n of [3, 6, 9, 12, 15, 18]) { const o = el('option', null, String(n)); o.value = n; sel.append(o); }
   sel.value = plan.goal;
@@ -343,12 +341,12 @@ function renderChoose() {
   box.append(row);
 
   const tips = [];
-  if (!majorGroups().length) tips.push('Pick your major below first, or only Core classes can be chosen.');
-  if (!state.have.length) tips.push('You haven’t added any finished courses, so this assumes you are just starting.');
+  if (!majorGroups().length) tips.push('Pick your major below first.');
+  if (!state.have.length) tips.push('Add your finished courses.');
   const p = state.prefs;
   const rules = [p.earliest != null && `no classes before ${clock(p.earliest)}`, p.latest != null && `done by ${clock(p.latest)}`, p.daysOff.length && `${p.daysOff.map((d) => DAYS[d]).join(', ')} off`, p.mode !== 'any' && (p.mode === 'online' ? 'online only' : 'in person only'), state.blocks.length && 'your busy times'].filter(Boolean);
-  const rule = el('p', 'hint', `${tips.join(' ')} ${rules.length ? `Using your rules: ${rules.join('; ')}.` : 'No time limits set.'} `.trim() + ' ');
-  const change = el('button', 'linkish', rules.length ? 'Change my rules' : 'Add work hours or days off');
+  const rule = el('p', 'hint', `${tips.join(' ')} ${rules.length ? `Rules: ${rules.join('; ')}.` : ''} `.trim() + ' ');
+  const change = el('button', 'linkish', rules.length ? 'Change' : 'Add work hours or days off');
   change.onclick = () => setView('schedule');
   rule.append(change);
   box.append(rule);
@@ -358,10 +356,10 @@ function renderChoose() {
   if (plan.ran !== data.code) return;
   if (!mine.length) {
     box.append(el('p', 'problem', state.picked.length
-      ? 'Nothing more that you need fits. Raise the credits, loosen your rules, or remove a class you added yourself.'
+      ? 'Nothing more fits. Raise the credits, change your rules, or remove a class.'
       : openSlots(state.have).length
-        ? 'None of the classes you still need is open to you under your rules. The list below says why. You can loosen your rules, include full sections, or add a general elective on the Build schedule screen.'
-        : 'You have covered everything ClassFit tracks. Add general electives on the Build schedule screen, and check what is left with your advisor.'));
+        ? 'Nothing you need fits right now. See why below, or change your rules.'
+        : 'Everything tracked here is covered. Ask your advisor what is left.'));
   } else {
     const total = sumCredits(state.picked.filter((id) => byId.has(id)));
     box.append(el('h3', null, `${state.picked.length} class${state.picked.length === 1 ? '' : 'es'}, ${total} credits`));
@@ -375,9 +373,8 @@ function renderChoose() {
       const bits = [details[id] ? `${cr} credit${cr === 1 ? '' : 's'}` : 'credits not listed', w ? w.label : 'you added this'];
       if (w?.also?.length) bits.push(`also Core: ${w.also.join(', ')}`);
       if (w?.alone) bits.push(`taken with ${w.alone}`);
-      if (w?.opens?.length) bits.push(`needed before ${w.opens.join(', ')}`);
       txt.append(el('small', null, bits.join(' \u00b7 ')));
-      if (plan.stuck?.includes(id)) txt.append(el('small', 'warn', 'No section of this class is open under your rules, so there are no schedules to show. Remove it or change your rules to see schedules.'));
+      if (plan.stuck?.includes(id)) txt.append(el('small', 'warn', 'No open section fits. Remove it or change your rules.'));
       if (w?.note) txt.append(el('small', 'warn', w.note));
       li.append(txt);
       if (w) {
@@ -389,7 +386,7 @@ function renderChoose() {
       ul.append(li);
     }
     box.append(ul);
-    if (total < plan.goal - 1) box.append(el('p', 'hint', `That is ${plan.goal - total} credits short of your goal. Nothing else ClassFit tracks is open to you and fits your rules this term. You can fill the rest with general electives on the Build schedule screen.`));
+    if (total < plan.goal - 1) box.append(el('p', 'hint', `${plan.goal - total} credits short. Add general electives to fill the rest.`));
     const see = el('button', 'btn primary', results.length ? `See ${results.length}${truncated ? '+' : ''} schedule${results.length === 1 ? '' : 's'}` : 'See schedules');
     see.onclick = () => setView('schedule');
     box.append(see);
@@ -398,11 +395,11 @@ function renderChoose() {
     .sort((a, b) => /^Needs/.test(a[1]) - /^Needs/.test(b[1])).slice(0, 12); // full classes first: those have a waitlist
   if (late.length) {
     const det = el('details', 'busy');
-    det.append(el('summary', null, 'Required classes left out, and why'));
+    det.append(el('summary', null, 'Why some required classes are missing'));
     const ul = el('ul', 'checks');
     for (const [id, reason] of late) ul.append(el('li', null, `${id}: ${reason.length > 170 ? `${reason.slice(0, 168).replace(/\s\S*$/, '')}\u2026` : reason}`));
     det.append(ul);
     box.append(det);
   }
-  box.append(el('p', 'hint', 'This assumes you pass what you are taking now with the grades your program needs. Check the plan with your advisor before you register.'));
+  box.append(el('p', 'hint', 'Check this plan with your advisor before you register.'));
 }
