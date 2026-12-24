@@ -349,3 +349,12 @@ footer p { max-width: 900px; }
 @media (min-width: 1281px) {
   .top, .hero, footer { padding-left: calc(50% - 612px); padding-right: calc(50% - 612px); }
 }
+
+/* banner photo: credit is in the footer */
+.heroCard {
+  background: linear-gradient(rgba(0, 0, 0, .42), rgba(0, 0, 0, .42)), #11302d url("hero.jpg") center 45% / cover no-repeat;
+  min-height: clamp(300px, 34vw, 440px); align-content: center;
+}
+.hero h1 { text-shadow: 0 1px 14px rgba(0, 0, 0, .45); }
+.credit { margin-top: 12px; font-size: 13px; }
+footer a { color: #fff; }
