@@ -370,3 +370,17 @@ footer a { color: #fff; }
 .either { border-top: 1px solid var(--line); border-left: 3px solid #69be28; padding: 6px 0 0 12px; }
 .either .or { font-size: 13.5px; color: var(--muted); }
 .either .crs { border-top: 0; padding: 4px 0; }
+
+/* choose my classes */
+.choose { border: 2px solid #006a4d; border-radius: 16px; padding: 22px 24px; margin: 18px 0 38px; background: #fff; }
+.choose + h2 { margin-top: 0; }
+.chooseRow { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; margin: 12px 0; }
+.chooseRow label { font-weight: 600; }
+.linkish { border: 0; background: none; padding: 0; color: #006a4d; text-decoration: underline; cursor: pointer; }
+.plan { list-style: none; margin: 0 0 16px; padding: 0; }
+.plan li { display: flex; gap: 12px; align-items: center; justify-content: space-between; padding: 10px 0; border-top: 1px solid var(--line); }
+.plan .nm { min-width: 0; }
+.plan small { display: block; color: var(--muted); font-size: 14px; }
+.plan small.warn { color: #8a4b00; }
+.choose .problem { margin-bottom: 10px; }
+.choose .busy { margin: 14px 0; }

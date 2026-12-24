@@ -1,0 +1,138 @@
+{
+ "name": "General Business",
+ "year": "2026–2027",
+ "checked": "December 24, 2026",
+ "core": {
+  "REASONING": 2,
+  "SC_INQUIRY": 2,
+  "WAC": 2,
+  "SPAC": 0
+ },
+ "coreAlso": {
+  "REASONING": [
+   "MTH 148",
+   "BUS 201",
+   "OSM 202"
+  ],
+  "DAT_DIG_LI": [
+   "OSM 202"
+  ],
+  "WAC": [
+   "GAD 250",
+   "BLW 411",
+   "BUS 351"
+  ],
+  "BEHAVIOR": [
+   "ECN 201",
+   "ECN 202"
+  ]
+ },
+ "notes": [
+  "You need 120 credits in total, with at least 42 at the 300 or 400 level.",
+  "A final grade of C or higher is required in ENG 101, ENG 102, MTH 148, BUS 201, ACT 221, ACT 222, GAD 250, BLW 411 and MGT 465.",
+  "The map names the area for each major course but not the exact courses. Confirm each choice with your advisor.",
+  "General Business courses at the 300 and 400 level also need a C or higher."
+ ],
+ "groups": [
+  {
+   "title": "Business core",
+   "courses": [
+    "MTH 148",
+    "BUS 151",
+    "IST 203",
+    "BUS 201",
+    "BUS 193",
+    "ACT 221",
+    "ACT 222",
+    "OSM 202",
+    "GAD 250",
+    "ECN 201",
+    "ECN 202",
+    "OSM 311",
+    "MKT 301",
+    "FIN 351",
+    "MGT 321",
+    "BLW 411",
+    "MGT 465",
+    "BUS 498",
+    "IST 305",
+    "BUS 351"
+   ]
+  },
+  {
+   "title": "Accounting area",
+   "need": 1,
+   "match": [
+    "ACT 300-499"
+   ]
+  },
+  {
+   "title": "Economics area",
+   "need": 1,
+   "match": [
+    "ECN 300-499"
+   ]
+  },
+  {
+   "title": "Finance area",
+   "need": 1,
+   "match": [
+    "FIN 300-499"
+   ]
+  },
+  {
+   "title": "Information technology area",
+   "need": 1,
+   "match": [
+    "IST 300-499"
+   ]
+  },
+  {
+   "title": "Human resources area",
+   "need": 1,
+   "match": [
+    "MGT 300-499"
+   ],
+   "note": "ClassFit counts any MGT course at the 300 or 400 level."
+  },
+  {
+   "title": "Marketing area",
+   "need": 1,
+   "match": [
+    "MKT 300-499"
+   ]
+  },
+  {
+   "title": "Supply chain area",
+   "need": 1,
+   "match": [
+    "OSM 300-499"
+   ]
+  },
+  {
+   "title": "Business variable topics",
+   "need": 1,
+   "match": [
+    "BUS 300-499"
+   ],
+   "note": "The map does not say which courses count. Ask your advisor."
+  },
+  {
+   "title": "General Business electives",
+   "need": 3,
+   "match": [
+    "ACT 300-499",
+    "BLW 300-499",
+    "BUS 300-499",
+    "FIN 300-499",
+    "GAD 300-499",
+    "INB 300-499",
+    "IST 300-499",
+    "MGT 300-499",
+    "MKT 300-499",
+    "OSM 300-499",
+    "ECN 300-499"
+   ]
+  }
+ ]
+}

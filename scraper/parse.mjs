@@ -100,3 +100,33 @@ export function parseSubjects(xml) {
   const codes = [...xml.matchAll(/<Subject>([^<]*)<\/Subject>\s*<Descr>([^<]*)<\/Descr>/g)];
   return codes.map((m) => ({ code: m[1], name: text(m[2]) }));
 }
+
+/** The readable text of one class-details response. */
+export function detailsText(xml) {
+  return text((/<!\[CDATA\[([\s\S]*?)\]\]>/.exec(xml) || [])[1] || '').replace(/&nbsp;?/g, ' ');
+}
+
+/** Credits, permission, prerequisite and corequisite wording from that text. "id" is the course it describes. */
+export function parseDetails(body, id) {
+  const credits = /Credits:\s*([\d.]+)(?:\s*-\s*([\d.]+))?/.exec(body);
+  if (!credits) return null;
+  const out = { cr: Number(credits[1]) };
+  if (credits[2]) out.max = Number(credits[2]);
+  const consent = /Consent:\s*(.*?)\s*Component:/.exec(body)?.[1] || '';
+  if (consent && !/^No Special/i.test(consent)) out.consent = consent.replace(/&nbsp;?/g, '').trim();
+  // "1) ART 211. 2) Degree-seeking" becomes "ART 211; Degree-seeking"
+  const descr = (/Course Description:\s*(.*?)\s*(?:Textbook Info|$)/.exec(body)?.[1] || '').replace(/[.;,]?\s*\b\d\)\s*/g, (m, at) => (at ? '; ' : '')).replace(/:\s*;/g, ':');
+  // the wording runs to the end of its sentence; full stops inside "GPA of 2.5" do not end it
+  const PRE = /\bPre-?\s?req(?:uisite)?s?(?:\(s\))?(?:\s*(?:or|and|\/)\s*co-?req(?:uisite)?s?(?:\(s\))?)?\s*:?\s*(.+?)(?:\.(?=\s|$)|$)/i;
+  const CO = /(?:^|[^a-z-])(?<!or |and |\/)Co-?req(?:uisite)?s?(?:\(s\))?\s*:?\s*(.+?)(?:\.(?=\s|$)|$)/i;
+  const pre = PRE.exec(descr)?.[1].replace(/[;,.]?\s*(?<!or |\/)\bCo-?req(?:uisite)?s?\b.*$/i, '').trim();
+  let co = CO.exec(descr)?.[1].trim();
+  // a department note above the description: "CHM 261 and CHM 266 are corequisites and must be taken together"
+  const pair = /([A-Z]{3} \d{3}) and ([A-Z]{3} \d{3}) are co-?requisites and must be taken together/i.exec(body);
+  if (!co && pair && pair.slice(1).includes(id)) co = pair[1] === id ? pair[2] : pair[1];
+  if (pre && !/^(?:to|for) /i.test(pre) && /^[;\s]*[A-Za-z0-9(]/.test(pre)) out.pre = pre.replace(/^[;\s]+/, '');
+  if (co && /\d{3}/.test(co)) out.co = co.replace(/^,\s*/, '');
+  // "Prerequisite or corequisite" may be taken in the same term
+  if (out.pre && /\bPre-?\s?req(?:uisite)?s?(?:\(s\))?\s*(?:or|\/)\s*co-?req/i.test(descr)) out.together = true;
+  return out;
+}

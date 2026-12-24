@@ -1,0 +1,60 @@
+{
+ "name": "Social Work",
+ "year": "2026–2027",
+ "checked": "December 24, 2026",
+ "core": {
+  "SC_INQUIRY": 2,
+  "WAC": 2,
+  "SPAC": 0
+ },
+ "coreAlso": {
+  "BEHAVIOR": [
+   "SOC 101"
+  ],
+  "WAC": [
+   "SWK 300",
+   "SWK 303"
+  ]
+ },
+ "notes": [
+  "CSU posts this map under 2026–2027, but the sheet itself says \"Effective Fall 2025\".",
+  "The sheet uses two older Core names, African-American History & Culture and Diversity in Society. Ask your advisor how they apply to you.",
+  "You need 120 credits in total. This sheet asks for at least 24 at the 300 or 400 level, while most CSU maps say 42, so confirm that number."
+ ],
+ "groups": [
+  {
+   "title": "Supporting courses",
+   "courses": [
+    "SOC 101",
+    "PSY 101",
+    "PSC 111"
+   ]
+  },
+  {
+   "title": "Social work courses",
+   "courses": [
+    "SWK 200",
+    "SWK 201",
+    "SWK 205",
+    "SWK 300",
+    "SWK 302",
+    "SWK 303",
+    "SWK 304",
+    "SWK 350"
+   ]
+  },
+  {
+   "title": "Senior year and field practicum",
+   "courses": [
+    "SWK 385",
+    "SWK 386",
+    "SWK 390",
+    "SWK 395",
+    "SWK 485",
+    "SWK 486",
+    "SWK 490",
+    "SWK 495"
+   ]
+  }
+ ]
+}

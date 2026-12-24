@@ -1,0 +1,63 @@
+{
+ "name": "Psychology",
+ "year": "2026–2027",
+ "checked": "December 24, 2026",
+ "core": {
+  "SC_INQUIRY": 2,
+  "WAC": 2,
+  "SPAC": 0
+ },
+ "coreAlso": {
+  "REASONING": [
+   "STA 147"
+  ],
+  "BEHAVIOR": [
+   "PSY 101"
+  ],
+  "WAC": [
+   "PSY 312"
+  ]
+ },
+ "notes": [
+  "CSU posts this map under 2026–2027, but the sheet itself says \"Effective Fall 2025\".",
+  "The sheet uses two older Core names, African-American History & Culture and Diversity in Society. Ask your advisor how they apply to you.",
+  "If INQ 112 is your Inquiry Launch course, do not also take PSY 200. With PSY 200 you need at least 11 credits of psychology electives; with INQ 112 you need at least 9.",
+  "You need 120 credits in total."
+ ],
+ "groups": [
+  {
+   "title": "Required courses",
+   "courses": [
+    "STA 147",
+    "PSY 101",
+    [
+     "PSY 200",
+     "INQ 112"
+    ],
+    "PSY 312",
+    "PSY 317",
+    [
+     "PSY 412",
+     "PSY 415"
+    ],
+    "PSY 499"
+   ]
+  },
+  {
+   "title": "Psychology domain courses",
+   "need": 5,
+   "match": [
+    "PSY 300-499"
+   ],
+   "note": "The map does not say which courses belong to each domain. Check the catalog or your advisor before choosing."
+  },
+  {
+   "title": "Psychology electives",
+   "need": 3,
+   "match": [
+    "PSY 300-499"
+   ],
+   "note": "Take a fourth if you took PSY 200 and need the credits."
+  }
+ ]
+}

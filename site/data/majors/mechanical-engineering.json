@@ -1,0 +1,111 @@
+{
+ "name": "Mechanical Engineering",
+ "year": "2026–2027",
+ "checked": "December 24, 2026",
+ "core": {
+  "REASONING": 2,
+  "DAT_DIG_LI": 0,
+  "SC_INQUIRY": 2,
+  "WAC": 2,
+  "SPAC": 0
+ },
+ "coreAlso": {
+  "REASONING": [
+   "MTH 181",
+   "MTH 182"
+  ],
+  "WRITING": [
+   "ENG 102",
+   "ENG 108",
+   "ENG 109"
+  ],
+  "VOICE": [
+   "ENG 100",
+   "ENG 101"
+  ],
+  "SC_INQUIRY": [
+   "CHM 261",
+   "PHY 241",
+   "PHY 242"
+  ],
+  "SC_INVEST": [
+   "CHM 266",
+   "PHY 241",
+   "PHY 242"
+  ],
+  "CULT_CREAT": [
+   "PHL 215"
+  ],
+  "INQ_LAUNCH": [
+   "INQ 170"
+  ],
+  "WAC": [
+   "MCE 260",
+   "MCE 450"
+  ]
+ },
+ "notes": [
+  "These are the standard rules, effective Fall 2026. The co-op version is a five-year plan in the same CSU file.",
+  "INQ 170 is your Inquiry Launch course. ESC 120 replaces it in some cases, such as for transfer students.",
+  "ESC 130 is recommended but not required.",
+  "You need at least 128 credits in total, with at least 42 at the 300 or 400 level."
+ ],
+ "groups": [
+  {
+   "title": "Math, science and engineering",
+   "courses": [
+    "MTH 181",
+    "MTH 182",
+    "MTH 281",
+    "CHM 261",
+    "CHM 266",
+    "PHY 241",
+    "PHY 242",
+    "ESC 152",
+    "ESC 201",
+    "ESC 202",
+    "ESC 211",
+    "ESC 250",
+    "ESC 282",
+    "ESC 301",
+    "ESC 321",
+    "ESC 350",
+    [
+     "INQ 170",
+     "ESC 120"
+    ],
+    "PHL 215"
+   ]
+  },
+  {
+   "title": "Mechanical engineering courses",
+   "courses": [
+    "MCE 180",
+    "MCE 181",
+    "MCE 260",
+    "MCE 276",
+    "MCE 286",
+    "MCE 315",
+    "MCE 324",
+    "MCE 362",
+    "MCE 365",
+    "MCE 371",
+    "MCE 421",
+    "MCE 441",
+    "MCE 450",
+    "MCE 451",
+    "MCE 470",
+    "MCE 480",
+    "MCE 481"
+   ]
+  },
+  {
+   "title": "Mechanical engineering electives",
+   "need": 3,
+   "match": [
+    "MCE 300-499"
+   ],
+   "note": "One of the three must be a lab elective. The map does not list the choices, so ask your advisor."
+  }
+ ]
+}

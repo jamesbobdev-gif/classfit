@@ -1,0 +1,78 @@
+{
+ "name": "Finance",
+ "year": "2026–2027",
+ "checked": "December 24, 2026",
+ "core": {
+  "REASONING": 2,
+  "SC_INQUIRY": 2,
+  "WAC": 2,
+  "SPAC": 0
+ },
+ "coreAlso": {
+  "REASONING": [
+   "MTH 148",
+   "BUS 201",
+   "OSM 202"
+  ],
+  "DAT_DIG_LI": [
+   "OSM 202"
+  ],
+  "WAC": [
+   "GAD 250",
+   "BLW 411",
+   "BUS 351"
+  ],
+  "BEHAVIOR": [
+   "ECN 201",
+   "ECN 202"
+  ]
+ },
+ "notes": [
+  "CSU posts this map under 2026–2027, but the sheet itself is labeled Fall 2025 – Spring 2026.",
+  "You need 120 credits in total, with at least 42 at the 300 or 400 level.",
+  "A final grade of C or higher is required in ENG 101, ENG 102, MTH 148, BUS 201, ACT 221, ACT 222, GAD 250, BLW 411 and MGT 465.",
+  "Finance courses at the 300 and 400 level also need a C or higher."
+ ],
+ "groups": [
+  {
+   "title": "Business core",
+   "courses": [
+    "MTH 148",
+    "BUS 151",
+    "IST 203",
+    "BUS 201",
+    "BUS 193",
+    "ACT 221",
+    "ACT 222",
+    "OSM 202",
+    "GAD 250",
+    "ECN 201",
+    "ECN 202",
+    "OSM 311",
+    "MKT 301",
+    "FIN 351",
+    "MGT 321",
+    "BLW 411",
+    "MGT 465",
+    "BUS 498",
+    "IST 305",
+    "BUS 351"
+   ]
+  },
+  {
+   "title": "Finance courses",
+   "courses": [
+    "FIN 353",
+    "FIN 360",
+    "FIN 362"
+   ]
+  },
+  {
+   "title": "Finance electives",
+   "need": 7,
+   "match": [
+    "FIN 300-499"
+   ]
+  }
+ ]
+}

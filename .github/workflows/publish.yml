@@ -40,6 +40,9 @@ jobs:
               curl -fsS "$LIVE/data/$code.json" -o "/tmp/$code.json" && node -e 'JSON.parse(require("fs").readFileSync(process.argv[1],"utf8"))' "/tmp/$code.json" && cp "/tmp/$code.json" "site/data/$code.json"
             done
             cp /tmp/terms.json site/data/terms.json
+            for f in core details; do
+              curl -fsS "$LIVE/data/$f.json" -o "/tmp/$f.json" && node -e 'JSON.parse(require("fs").readFileSync(process.argv[1],"utf8"))' "/tmp/$f.json" && cp "/tmp/$f.json" "site/data/$f.json"
+            done
           else
             echo "No live data yet; using the copy in the repository."
           fi
@@ -47,8 +50,11 @@ jobs:
       - name: Copy fresh data from CSU's public class search
         run: node scraper/fetch.mjs || echo "::warning::Refresh failed; publishing the last good copy."
 
-      - name: Check the majors list
-        run: node scraper/check-majors.mjs
+      - name: Copy credits and prerequisites for courses not on file yet
+        run: node scraper/details.mjs 200 || echo "::warning::Course details failed; keeping what is on file."
+
+      - name: Check the majors list and the class chooser
+        run: node scraper/check-majors.mjs && node scraper/test-choose.mjs
 
       # Browsers keep old files for a while; a version tag makes them load styles and scripts that match the page.
       - name: Version the styles and scripts

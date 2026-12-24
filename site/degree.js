@@ -312,18 +312,32 @@ async function pickMajor(name) {
   state.major = name;
 }
 
+/** Core categories with the counts and extra courses from the picked major's map. */
+function coreCategories() {
+  // CSU's maps count writing and speaking courses together, so one box holds both
+  const both = picked?.core?.SPAC === 0;
+  const speaking = core?.categories.find((c) => c.code === 'SPAC')?.courses || [];
+  return (core?.categories || []).filter((cat) => picked?.core?.[cat.code] !== 0).map((cat) => {
+    const merged = both && cat.code === 'WAC';
+    return {
+      code: cat.code,
+      name: merged ? 'Writing or Speaking Across the Curriculum' : cat.name,
+      courses: [...new Set([...(picked?.coreAlso?.[cat.code] || []), ...cat.courses, ...(merged ? speaking : [])])],
+      need: state.coreNeed[cat.code] || picked?.core?.[cat.code] || 1, // the student's own number, then the map's
+    };
+  });
+}
+
 function renderCore() {
   const host = $('coreGroups');
   host.replaceChildren();
   if (!core) { host.append(el('p', 'hint', 'Core Curriculum data could not be loaded.')); return { total: 0, done: 0, still: [] }; }
   let done = 0;
   const still = [];
-  // a major's map can drop a category (count 0) or name extra courses that cover it
-  const cats = core.categories.filter((cat) => picked?.core?.[cat.code] !== 0);
+  const cats = coreCategories();
   for (const cat of cats) {
-    const courses = [...new Set([...(picked?.coreAlso?.[cat.code] || []), ...cat.courses])];
+    const { courses, need } = cat;
     const got = courses.filter((id) => state.have.includes(id));
-    const need = state.coreNeed[cat.code] || picked?.core?.[cat.code] || 1; // the student's own number, then the major's map
     const marked = state.coreDone.includes(cat.code);
     const count = marked ? need : got.length;
     if (count >= need) done++;
@@ -386,7 +400,8 @@ function renderDegree() {
   if (majorOffered.length) {
     top.append(el('div', null, `${majorOffered.length} ${picked ? 'required ' : ''}major course${majorOffered.length === 1 ? ' you still need is' : 's you still need are'} offered in ${data.name}. Open a group below to add them to a schedule.`));
   }
-  if (state.picked.length) {
+  renderChoose();
+  if (state.picked.length && state.plan.ran !== data.code) {
     const go = el('button', 'btn primary', `Build my schedule with ${state.picked.length} course${state.picked.length === 1 ? '' : 's'}`);
     go.onclick = () => setView('schedule');
     top.append(go);
@@ -453,6 +468,11 @@ async function startDegree() {
     core = await (await fetch('data/core.json')).json();
   } catch (e) {
     core = null;
+  }
+  try {
+    details = (await (await fetch('data/details.json')).json()).courses;
+  } catch (e) {
+    details = {};
   }
   try {
     majors = await (await fetch('data/majors/index.json')).json();

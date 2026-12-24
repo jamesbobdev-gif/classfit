@@ -1,0 +1,43 @@
+{
+ "name": "Health Sciences",
+ "year": "2026–2027",
+ "checked": "December 24, 2026",
+ "core": {
+  "BEHAVIOR": 2,
+  "SC_INQUIRY": 2,
+  "WAC": 2,
+  "SPAC": 0
+ },
+ "coreAlso": {
+  "INQ_LAUNCH": [
+   "INQ 150"
+  ],
+  "CULT_CREAT": [
+   "PHL 240"
+  ],
+  "REASONING": [
+   "STA 147"
+  ],
+  "COM_PL_SOC": [
+   "HSC 205"
+  ]
+ },
+ "notes": [
+  "This is the General Interest Track, effective Fall 2026. The pre-occupational therapy, pre-physical therapy, pre-physician assistant and Health Promotions tracks need different courses. Use the official degree map for those.",
+  "ClassFit cannot track your area of emphasis: 4 science courses, 4 social science courses, 8 electives and one Writing Across the Curriculum course in the major. The map does not name them, so plan them with your advisor.",
+  "You need 120 credits in total. This sheet asks for at least 24 at the 300 or 400 level, while most CSU maps say 42, so confirm that number."
+ ],
+ "groups": [
+  {
+   "title": "Health sciences courses",
+   "courses": [
+    "HSC 200",
+    "HSC 203",
+    "HSC 205",
+    "PHL 240",
+    "STA 147",
+    "HSC 499"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,98 @@
+{
+ "name": "Computer Science (B.S.)",
+ "year": "2026–2027",
+ "checked": "December 24, 2026",
+ "core": {
+  "SC_INQUIRY": 2,
+  "WAC": 2,
+  "SPAC": 0
+ },
+ "coreAlso": {
+  "REASONING": [
+   "MTH 181"
+  ],
+  "DAT_DIG_LI": [
+   "MTH 182"
+  ],
+  "WRITING": [
+   "ENG 102",
+   "ESC 102"
+  ],
+  "SC_INQUIRY": [
+   "PHY 241",
+   "PHY 242"
+  ],
+  "SC_INVEST": [
+   "PHY 241",
+   "PHY 242"
+  ],
+  "CULT_CREAT": [
+   "PHL 215",
+   "PHL 216"
+  ],
+  "INQ_LAUNCH": [
+   "INQ 170"
+  ],
+  "WAC": [
+   "CIS 402",
+   "CIS 493"
+  ]
+ },
+ "notes": [
+  "CSU posts this map under 2026–2027, but the sheet itself says \"Effective Fall 2025\".",
+  "INQ 170 is your Inquiry Launch course. ESC 120 replaces it in some cases, such as for transfer students.",
+  "The co-op version of this map is a five-year plan with a few differences; it is in the same CSU file.",
+  "You need 120 credits in total, with at least 42 at the 300 or 400 level."
+ ],
+ "groups": [
+  {
+   "title": "Computer science courses",
+   "courses": [
+    "CIS 151",
+    "CIS 260",
+    "CIS 265",
+    "CIS 335",
+    "CIS 340",
+    "CIS 345",
+    "CIS 390",
+    "CIS 402",
+    "CIS 430",
+    "CIS 434",
+    "CIS 454",
+    "CIS 475",
+    "CIS 480",
+    "CIS 493",
+    "CIS 494"
+   ]
+  },
+  {
+   "title": "Math, science and engineering",
+   "courses": [
+    "MTH 181",
+    "MTH 182",
+    "MTH 220",
+    "MTH 288",
+    "PHY 241",
+    "PHY 242",
+    "ESC 282",
+    "ESC 310",
+    [
+     "INQ 170",
+     "ESC 120"
+    ],
+    [
+     "PHL 215",
+     "PHL 216"
+    ]
+   ]
+  },
+  {
+   "title": "Computer science electives",
+   "need": 7,
+   "match": [
+    "CIS 300-499"
+   ],
+   "note": "The map says \"CS Major Elective\". ClassFit counts CIS courses at the 300 and 400 level."
+  }
+ ]
+}

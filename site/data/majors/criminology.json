@@ -1,0 +1,45 @@
+{
+ "name": "Criminology",
+ "year": "2026–2027",
+ "checked": "December 24, 2026",
+ "core": {
+  "SC_INQUIRY": 2,
+  "WAC": 2,
+  "SPAC": 0
+ },
+ "coreAlso": {
+  "BEHAVIOR": [
+   "CRM 201"
+  ],
+  "REASONING": [
+   "SOC 254"
+  ],
+  "WAC": [
+   "CRM 351"
+  ]
+ },
+ "notes": [
+  "CSU posts this map under 2026–2027, but the sheet itself says \"Effective Fall 2025\".",
+  "You need 120 credits in total."
+ ],
+ "groups": [
+  {
+   "title": "Criminology courses",
+   "courses": [
+    "CRM 201",
+    "CRM 250",
+    "CRM 351",
+    "SOC 254",
+    "SOC 353"
+   ]
+  },
+  {
+   "title": "Criminology electives",
+   "need": 5,
+   "match": [
+    "CRM 200-499"
+   ],
+   "note": "At least three must come from Group A; the other two can be from Group A or B. The map does not list the groups, so check the catalog or your advisor."
+  }
+ ]
+}

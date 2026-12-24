@@ -40,6 +40,7 @@ const state = {
   majorDone: [], // group titles the student marked as covered
   coreNeed: {},
   coreDone: [],
+  plan: { goal: 15, why: {}, skip: [], ran: '', blocked: {} }, // what "Choose my classes" picked, and why
 };
 
 /* ---------- formatting ---------- */
@@ -123,6 +124,7 @@ function overlaps(a, b) {
 function ruledOut(course, sec) {
   const p = state.prefs;
   if ((state.excluded[course.id] || []).includes(sec.nr)) return 'unchecked';
+  if (needsOk(course, sec) && !(state.picked.includes(course.id) && !state.plan.why[course.id])) return 'needs permission';
   if (!p.full && isFull(sec)) return 'full';
   if (p.mode === 'online' && !isOnline(sec)) return 'in person';
   if (p.mode === 'inperson' && isOnline(sec)) return 'online';
@@ -575,6 +577,7 @@ function restore() {
     state.majorDone = Array.isArray(s.majorDone) ? s.majorDone : [];
     state.coreNeed = s.coreNeed || {};
     state.coreDone = Array.isArray(s.coreDone) ? s.coreDone : [];
+    if (s.plan && s.plan.why && Array.isArray(s.plan.skip)) Object.assign(state.plan, s.plan);
   } catch (e) { /* ignore a damaged save */ }
 }
 function readHash() {

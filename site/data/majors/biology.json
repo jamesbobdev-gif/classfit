@@ -1,0 +1,111 @@
+{
+ "name": "Biology",
+ "year": "2026–2027",
+ "checked": "December 24, 2026",
+ "core": {
+  "SC_INQUIRY": 2,
+  "WAC": 2,
+  "SPAC": 0
+ },
+ "coreAlso": {
+  "REASONING": [
+   "MTH 181",
+   "STA 147"
+  ],
+  "DAT_DIG_LI": [
+   "MTH 182"
+  ],
+  "SC_INQUIRY": [
+   "BIO 200",
+   "CHM 261"
+  ],
+  "SC_INVEST": [
+   "BIO 201",
+   "CHM 266"
+  ],
+  "WAC": [
+   "BIO 390",
+   "BIO 495"
+  ]
+ },
+ "notes": [
+  "CSU posts this map under 2026–2027, but the sheet itself says \"Effective Fall 2025\".",
+  "Take MTH 181 with MTH 182, or STA 147 with STA 347. The statistics pair does not cover Data & Digital Literacy.",
+  "The map calls for 120 to 122 credits in total."
+ ],
+ "groups": [
+  {
+   "title": "Biology courses",
+   "courses": [
+    "BIO 200",
+    "BIO 201",
+    "BIO 202",
+    "BIO 203",
+    "BIO 390",
+    "BIO 495",
+    "BIO 499"
+   ]
+  },
+  {
+   "title": "Chemistry, math and physics",
+   "courses": [
+    "CHM 261",
+    "CHM 262",
+    "CHM 266",
+    "CHM 267",
+    "CHM 331",
+    "CHM 336",
+    [
+     "MTH 181",
+     "STA 147"
+    ],
+    [
+     "MTH 182",
+     "STA 347"
+    ],
+    [
+     "PHY 221",
+     "PHY 241"
+    ],
+    [
+     "PHY 222",
+     "PHY 242"
+    ]
+   ]
+  },
+  {
+   "title": "300-level biology courses",
+   "need": 4,
+   "match": [
+    "BIO 300-399"
+   ],
+   "not": [
+    "BIO 301",
+    "BIO 303",
+    "BIO 305",
+    "BIO 307",
+    "BIO 311",
+    "BIO 415",
+    "BIO 453"
+   ],
+   "note": "Labs and recitations are not counted separately; take them with the lecture. Two must come from Group A and two from Group B. The map does not list the groups, so check the catalog or your advisor."
+  },
+  {
+   "title": "Biology electives",
+   "need": 4,
+   "match": [
+    "BIO 300-499"
+   ],
+   "not": [
+    "BIO 301",
+    "BIO 303",
+    "BIO 305",
+    "BIO 307",
+    "BIO 311",
+    "BIO 415",
+    "BIO 453"
+   ],
+   "note": "The map says only \"Biology Elective\". ClassFit counts BIO courses at the 300 and 400 level."
+  }
+ ]
+}
