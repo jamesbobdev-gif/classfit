@@ -384,3 +384,5 @@ footer a { color: #fff; }
 .plan small.warn { color: #8a4b00; }
 .choose .problem { margin-bottom: 10px; }
 .choose .busy { margin: 14px 0; }
+.daysWarn { margin-top: 10px; }
+.daysWarn p { margin: 0 0 8px; }

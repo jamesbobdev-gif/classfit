@@ -352,6 +352,8 @@ function renderChoose() {
   change.onclick = () => setView('schedule');
   rule.append(change);
   box.append(rule);
+  const warning = daysOffWarning();
+  if (warning) box.append(warning);
 
   if (plan.ran !== data.code) return;
   if (!mine.length) {

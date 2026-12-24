@@ -503,6 +503,7 @@ function update(keepIndex) {
     else renderProblem(lists);
   }
   if (results.length) renderSchedule();
+  $('daysWarn').replaceChildren(...[daysOffWarning()].filter(Boolean));
   if (typeof renderDegree === 'function') renderDegree();
 }
 
@@ -601,6 +602,23 @@ async function copy(text, done) {
     t.remove();
   }
   toast(done);
+}
+
+/** A warning when every weekday is marked off, which is easy to do by mistake; null otherwise. */
+function daysOffWarning() {
+  const off = state.prefs.daysOff;
+  if (state.prefs.mode === 'online' || ![0, 1, 2, 3, 4].every((d) => off.includes(d))) return null;
+  const all = off.length === DAYS.length;
+  const box = el('div', 'problem daysWarn');
+  const left = state.prefs.mode === 'inperson'
+    ? (all ? 'no in-person class can fit' : 'only weekend classes can fit')
+    : (all ? 'only online classes with no set meeting time can fit' : 'only weekend classes and online classes with no set meeting time can fit');
+  box.append(el('p', null, `You marked ${all ? 'every day' : 'every weekday'} as a day off, so ${left}. Days off are days you can\u2019t have class.`));
+  const clear = el('button', 'btn small', 'Clear days off');
+  clear.type = 'button';
+  clear.onclick = () => { state.prefs.daysOff = []; syncControls(); update(); };
+  box.append(clear);
+  return box;
 }
 
 function syncControls() {
