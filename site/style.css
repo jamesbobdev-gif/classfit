@@ -358,3 +358,15 @@ footer p { max-width: 900px; }
 .hero h1 { text-shadow: 0 1px 14px rgba(0, 0, 0, .45); }
 .credit { margin-top: 12px; font-size: 13px; }
 footer a { color: #fff; }
+
+/* majors list */
+.pickMajor { display: grid; gap: 6px; font-weight: 600; margin: 6px 0 10px; }
+.pickMajor select { width: 100%; max-width: 460px; min-height: 46px; background: #fff; }
+.majorInfo { background: var(--bg) var(--grain); border-radius: 14px; padding: 18px 20px; margin-bottom: 12px; }
+.majorInfo h3 { margin: 0 0 6px; }
+.majorInfo .hint { margin: 0; }
+.checksHead { margin-top: 12px; font-weight: 600; }
+.checks { margin: 4px 0 0; padding-left: 20px; font-size: 15px; display: grid; gap: 4px; }
+.either { border-top: 1px solid var(--line); border-left: 3px solid #69be28; padding: 6px 0 0 12px; }
+.either .or { font-size: 13.5px; color: var(--muted); }
+.either .crs { border-top: 0; padding: 4px 0; }

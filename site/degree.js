@@ -2,6 +2,8 @@
 // The "what you have, what you need" screen. Uses state, data, byId, el and $ from app.js.
 
 let core = null;
+let majors = []; // every program CSU publishes a degree map for
+let picked = null; // the ready-made major in use, or null
 let haveHit = 0;
 const openReqs = new Set();
 const NUMBER_WORDS = { one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8 };
@@ -40,13 +42,14 @@ function parseRequirements(text) {
     const ids = codesIn(line);
     if (ids.length && line.length < 200) {
       if (!current || current.from !== heading) {
-        current = { title: heading || 'Requirements', need: needFrom(heading), courses: [], from: heading, lines: 0, either: false };
+        current = { title: heading || 'Requirements', need: needFrom(heading), courses: [], from: heading };
         groups.push(current);
       }
-      for (const id of ids) if (!current.courses.includes(id)) current.courses.push(id);
-      current.lines++;
+      const seen = current.courses.flat();
+      const fresh = ids.filter((id) => !seen.includes(id));
       // "MTH 148 or MTH 181" on one line means either course will do
-      current.either = current.lines === 1 && ids.length > 1 && /\bor\b/i.test(line);
+      if (fresh.length > 1 && /\bor\b/i.test(line)) current.courses.push(fresh);
+      else current.courses.push(...fresh);
       continue;
     }
     const noise = /^(credit hours?|credits?:|total|print|return to|back to top|or$|and$|\d|\(|note:)/i.test(line);
@@ -54,7 +57,7 @@ function parseRequirements(text) {
   }
   return groups
     .filter((g) => g.courses.length)
-    .map(({ title, need, courses, either }) => ({ title, need: either ? 1 : need && need < courses.length ? need : null, courses }));
+    .map(({ title, need, courses }) => ({ title, need: need && need < courses.length ? need : null, courses }));
 }
 function needFrom(heading) {
   const m = /(choose|select|take|complete)\s+(?:any\s+|at least\s+)?(one|two|three|four|five|six|seven|eight|\d+)(?!\s*(credit|hour|semester))/i.exec(heading || '');
@@ -135,34 +138,178 @@ function renderHave() {
     : 'No courses added yet.';
 }
 
+/** The requirement groups in use: the picked major's file, or the groups the student pasted. */
+function majorGroups() {
+  return picked ? picked.groups : state.groups;
+}
+const altsOf = (item) => (Array.isArray(item) ? item : [item]);
+/** Does a course fit a pattern such as "ACT 300-499"? */
+function fits(id, pattern) {
+  const p = /^([A-Z]+) (\d+)-(\d+)$/.exec(pattern);
+  const c = /^([A-Z]+) (\d+)/.exec(id);
+  return Boolean(p && c && p[1] === c[1] && Number(c[2]) >= Number(p[2]) && Number(c[2]) <= Number(p[3]));
+}
+/**
+ * Works out which finished courses count toward which group. A course counts once: groups that name
+ * exact courses go first, then "choose" lists, then open electives.
+ */
+function assignCourses(groups, have) {
+  const used = new Set();
+  const out = groups.map(() => []);
+  const order = groups.map((g, i) => i).sort((x, y) => rank(groups[x]) - rank(groups[y]) || x - y);
+  for (const i of order) {
+    const g = groups[i];
+    const need = g.need ?? g.courses.length;
+    for (const item of g.courses || []) {
+      if (out[i].length >= need) break;
+      const hit = altsOf(item).find((id) => have.includes(id) && !used.has(id));
+      if (hit) { used.add(hit); out[i].push(hit); }
+    }
+    if (!g.match) continue;
+    for (const id of sortIds(have)) {
+      if (out[i].length >= need) break;
+      if (!used.has(id) && !(g.not || []).includes(id) && g.match.some((p) => fits(id, p))) { used.add(id); out[i].push(id); }
+    }
+  }
+  return out;
+}
+function rank(g) {
+  return g.match ? 2 : g.need && g.need < g.courses.length ? 1 : 0;
+}
+
+function renderMajorInfo() {
+  const box = $('majorInfo');
+  box.replaceChildren();
+  box.hidden = !picked;
+  if (!picked) return;
+  box.append(el('h3', null, picked.name));
+  const p = el('p', 'hint');
+  const link = (href, text) => { const a = el('a', null, text); a.href = href; a.target = '_blank'; a.rel = 'noopener'; return a; };
+  p.append(document.createTextNode('Copied from '), link(picked.source, `CSU's ${picked.year} degree map`), document.createTextNode(` on ${picked.checked}. `));
+  if (picked.older) p.append(document.createTextNode('Started before Fall 2026? Compare it with '), link(picked.older, 'the 2025\u20132026 map'), document.createTextNode('. '));
+  p.append(el('strong', null, 'Unofficial. Confirm in Stellic and with your advisor.'));
+  box.append(p);
+  if (picked.notes?.length) {
+    const ul = el('ul', 'checks');
+    for (const n of picked.notes) ul.append(el('li', null, n));
+    box.append(el('p', 'checksHead', 'Check these yourself:'), ul);
+  }
+}
+
 function renderMajor() {
   const host = $('majorGroups');
   host.replaceChildren();
-  const has = state.groups.length > 0;
+  renderMajorInfo();
+  const groups = majorGroups();
+  const has = groups.length > 0;
   $('majorEmpty').hidden = has;
   $('majorClear').hidden = !has;
   let done = 0;
   const still = [];
-  state.groups.forEach((g, i) => {
-    const got = g.courses.filter((id) => state.have.includes(id));
-    const need = g.need ?? g.courses.length;
-    if (got.length >= need) done++;
-    else still.push(...g.courses.filter((id) => !state.have.includes(id)));
+  // pasted groups are the student's own draft, so there a course may count in more than one group
+  const counted = picked ? assignCourses(groups, state.have) : groups.map((g) => g.courses.map((item) => altsOf(item).find((id) => state.have.includes(id))).filter(Boolean));
+  const named = new Set(groups.flatMap((g) => (g.courses || []).flatMap(altsOf)));
+  const elsewhere = new Set(counted.flat());
+  groups.forEach((g, i) => {
+    const got = counted[i];
+    const items = g.courses || [];
+    const need = g.need ?? items.length;
+    const marked = Boolean(picked) && state.majorDone.includes(g.title);
+    const count = marked ? need : got.length;
+    if (count >= need) done++;
     const body = el('div', 'body');
     const ctl = el('div', 'ctl');
-    ctl.append(
-      document.createTextNode('You need'),
-      needPicker(g.courses.length, g.need, (n) => { g.need = n; update(); }, `all ${g.courses.length}`),
-      document.createTextNode(`of these ${g.courses.length} courses`),
-    );
-    const drop = el('button', 'btn small', 'Remove group');
-    drop.onclick = () => { state.groups.splice(i, 1); update(); };
-    ctl.append(drop);
+    if (picked) {
+      ctl.append(document.createTextNode(g.match ? `You need ${need} course${need === 1 ? '' : 's'}` : need < items.length ? `You need ${need} of these ${items.length}` : need === 1 ? 'You need this course' : `You need all ${need}`));
+      const mark = el('button', 'btn small', marked ? 'Unmark' : 'I already covered this');
+      mark.onclick = () => {
+        state.majorDone = marked ? state.majorDone.filter((t) => t !== g.title) : [...state.majorDone, g.title];
+        update();
+      };
+      if (marked || got.length < need) ctl.append(mark);
+    } else {
+      ctl.append(
+        document.createTextNode('You need'),
+        needPicker(items.length, g.need, (n) => { g.need = n; update(); }, `all ${items.length}`),
+        document.createTextNode(`of these ${items.length} courses`),
+      );
+      const drop = el('button', 'btn small', 'Remove group');
+      drop.onclick = () => { state.groups.splice(i, 1); update(); };
+      ctl.append(drop);
+    }
     body.append(ctl);
-    for (const id of g.courses) body.append(courseRow(id, state.have.includes(id)));
-    host.append(reqBox(`m${i}:${g.title}`, g.title, got.length, need, body));
+    if (g.note) body.append(el('p', 'hint', g.note));
+    const open = count < need;
+    for (const item of items) {
+      const alts = altsOf(item);
+      const hit = alts.find((id) => got.includes(id));
+      if (hit) { body.append(courseRow(hit, true)); continue; }
+      if (alts.length > 1) {
+        const set = el('div', 'either');
+        set.append(el('span', 'or', 'Any one of these'));
+        for (const id of alts) set.append(courseRow(id, false));
+        body.append(set);
+      } else {
+        body.append(courseRow(alts[0], false));
+      }
+      if (open) still.push(...alts.filter((id) => !elsewhere.has(id)));
+    }
+    if (g.match) {
+      const listed = items.flatMap(altsOf);
+      for (const id of got) if (!listed.includes(id)) body.append(courseRow(id, true));
+      if (open) {
+        const offered = data.courses.map((c) => c.id).filter((id) => !named.has(id) && !state.have.includes(id) && !(g.not || []).includes(id) && g.match.some((p) => fits(id, p)));
+        body.append(el('div', 'ctl', offered.length
+          ? `${offered.length} course${offered.length === 1 ? '' : 's'} in ${data.name} fit${offered.length === 1 ? 's' : ''} here:`
+          : `No matching course is offered in ${data.name}.`));
+        for (const id of sortIds(offered)) body.append(courseRow(id, false));
+      }
+    }
+    host.append(reqBox(`m${i}:${g.title}`, g.title, count, need, body));
   });
-  return { total: state.groups.length, done, still };
+  return { total: groups.length, done, still };
+}
+
+/* ---------- picking a major from the list ---------- */
+
+function fillMajorPick() {
+  const sel = $('majorPick');
+  for (const [label, ready] of [['Ready to use', true], ['Official map only', false]]) {
+    const og = el('optgroup');
+    og.label = label;
+    for (const m of majors.filter((x) => Boolean(x.file) === ready)) {
+      const o = el('option', null, m.name);
+      o.value = m.name;
+      og.append(o);
+    }
+    if (og.children.length) sel.append(og);
+  }
+  if (!majors.length) $('majorMsg').textContent = 'The majors list could not be loaded. You can paste your requirements below.';
+}
+async function pickMajor(name) {
+  const m = majors.find((x) => x.name === name);
+  const msg = $('majorMsg');
+  msg.replaceChildren();
+  if (!m) return;
+  if (!m.file) {
+    const a = el('a', null, `Open the official ${m.name} degree map`);
+    a.href = m.map;
+    a.target = '_blank';
+    a.rel = 'noopener';
+    msg.append(document.createTextNode('ClassFit has not added this major yet. '), a, document.createTextNode(', copy its text, and paste it below.'));
+    $('pasteMajor').open = true;
+    return;
+  }
+  try {
+    const res = await fetch(`data/majors/${m.file}`);
+    if (!res.ok) throw new Error(res.status);
+    picked = { ...(await res.json()), source: m.map, older: m.older };
+  } catch (e) {
+    msg.textContent = 'That major could not be loaded. Please try again.';
+    return;
+  }
+  if (state.major !== name) state.majorDone = [];
+  state.major = name;
 }
 
 function renderCore() {
@@ -171,9 +318,12 @@ function renderCore() {
   if (!core) { host.append(el('p', 'hint', 'Core Curriculum data could not be loaded.')); return { total: 0, done: 0, still: [] }; }
   let done = 0;
   const still = [];
-  for (const cat of core.categories) {
-    const got = cat.courses.filter((id) => state.have.includes(id));
-    const need = state.coreNeed[cat.code] || 1;
+  // a major's map can drop a category (count 0) or name extra courses that cover it
+  const cats = core.categories.filter((cat) => picked?.core?.[cat.code] !== 0);
+  for (const cat of cats) {
+    const courses = [...new Set([...(picked?.coreAlso?.[cat.code] || []), ...cat.courses])];
+    const got = courses.filter((id) => state.have.includes(id));
+    const need = state.coreNeed[cat.code] || picked?.core?.[cat.code] || 1; // the student's own number, then the major's map
     const marked = state.coreDone.includes(cat.code);
     const count = marked ? need : got.length;
     if (count >= need) done++;
@@ -191,7 +341,7 @@ function renderCore() {
     body.append(ctl);
     for (const id of got) body.append(courseRow(id, true));
     if (count < need) {
-      const offered = cat.courses.filter((id) => byId.has(id) && !state.have.includes(id));
+      const offered = courses.filter((id) => byId.has(id) && !state.have.includes(id));
       still.push(...offered);
       body.append(el('div', 'ctl', offered.length
         ? `${offered.length} course${offered.length === 1 ? '' : 's'} in ${data.name} count toward this:`
@@ -200,7 +350,7 @@ function renderCore() {
     }
     host.append(reqBox(`c:${cat.code}`, cat.name, count, need, body));
   }
-  return { total: core.categories.length, done, still };
+  return { total: cats.length, done, still };
 }
 
 function renderDegree() {
@@ -229,12 +379,12 @@ function renderDegree() {
   top.append(bar);
   const bits = [];
   if (major.total) bits.push(`Major: ${major.done} of ${major.total} groups done`);
-  else bits.push('Major: not added yet');
+  else bits.push('Major: not picked yet');
   bits.push(`Core Curriculum: ${coreStat.done} of ${coreStat.total} categories covered`);
   top.append(el('div', 'hint', bits.join(' \u00b7 ')));
   const majorOffered = [...new Set(major.still)].filter((id) => byId.has(id));
   if (majorOffered.length) {
-    top.append(el('div', null, `${majorOffered.length} major course${majorOffered.length === 1 ? ' you still need is' : 's you still need are'} offered in ${data.name}. Open a group below to add them to a schedule.`));
+    top.append(el('div', null, `${majorOffered.length} ${picked ? 'required ' : ''}major course${majorOffered.length === 1 ? ' you still need is' : 's you still need are'} offered in ${data.name}. Open a group below to add them to a schedule.`));
   }
   if (state.picked.length) {
     const go = el('button', 'btn primary', `Build my schedule with ${state.picked.length} course${state.picked.length === 1 ? '' : 's'}`);
@@ -304,6 +454,17 @@ async function startDegree() {
   } catch (e) {
     core = null;
   }
+  try {
+    majors = await (await fetch('data/majors/index.json')).json();
+  } catch (e) {
+    majors = [];
+  }
+  fillMajorPick();
+  if (state.major) await pickMajor(state.major);
+  $('majorPick').onchange = async () => {
+    await pickMajor($('majorPick').value);
+    update();
+  };
   $('tabDegree').onclick = () => {
     if (shared) {
       // leave the shared schedule and reload, so this person's own saved courses come back untouched
@@ -345,7 +506,15 @@ async function startDegree() {
     $('majorText').value = '';
     update();
   };
-  $('majorClear').onclick = () => { state.groups = []; update(); };
+  $('majorClear').onclick = () => {
+    state.groups = [];
+    state.major = '';
+    state.majorDone = [];
+    picked = null;
+    $('majorPick').value = '';
+    $('majorMsg').replaceChildren();
+    update();
+  };
   renderDegree();
 }
 

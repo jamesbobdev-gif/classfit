@@ -1,0 +1,95 @@
+{
+ "name": "Business Economics",
+ "year": "2026–2027",
+ "checked": "December 24, 2026",
+ "core": {
+  "REASONING": 2,
+  "SC_INQUIRY": 2,
+  "WAC": 2,
+  "SPAC": 0
+ },
+ "coreAlso": {
+  "REASONING": [
+   "MTH 148",
+   "BUS 201",
+   "OSM 202"
+  ],
+  "DAT_DIG_LI": [
+   "OSM 202"
+  ],
+  "WAC": [
+   "GAD 250",
+   "BLW 411",
+   "BUS 351"
+  ],
+  "BEHAVIOR": [
+   "ECN 201",
+   "ECN 202"
+  ]
+ },
+ "notes": [
+  "CSU posts this map under 2026–2027, but the sheet itself is labeled Fall 2025 – Spring 2026.",
+  "You need 120 credits in total, with at least 42 at the 300 or 400 level.",
+  "A final grade of C or higher is required in ENG 101, ENG 102, MTH 148, BUS 201, ACT 221, ACT 222, GAD 250, BLW 411 and MGT 465.",
+  "Economics courses and the business electives also need a C or higher."
+ ],
+ "groups": [
+  {
+   "title": "Business core",
+   "courses": [
+    "MTH 148",
+    "BUS 151",
+    "IST 203",
+    "BUS 201",
+    "BUS 193",
+    "ACT 221",
+    "ACT 222",
+    "OSM 202",
+    "GAD 250",
+    "ECN 201",
+    "ECN 202",
+    "OSM 311",
+    "MKT 301",
+    "FIN 351",
+    "MGT 321",
+    "BLW 411",
+    "MGT 465",
+    "BUS 498",
+    "IST 305",
+    "BUS 351"
+   ]
+  },
+  {
+   "title": "Economics courses",
+   "courses": [
+    "ECN 301",
+    "ECN 302",
+    "ECN 322"
+   ]
+  },
+  {
+   "title": "Economics electives",
+   "need": 5,
+   "match": [
+    "ECN 300-499"
+   ]
+  },
+  {
+   "title": "Business electives",
+   "need": 4,
+   "match": [
+    "ACT 300-499",
+    "BLW 300-499",
+    "BUS 300-499",
+    "FIN 300-499",
+    "GAD 300-499",
+    "INB 300-499",
+    "IST 300-499",
+    "MGT 300-499",
+    "MKT 300-499",
+    "OSM 300-499"
+   ],
+   "note": "The map calls these \"Any BUS 300/400 elective\". ClassFit counts any business subject. Check with your advisor which ones count."
+  }
+ ]
+}

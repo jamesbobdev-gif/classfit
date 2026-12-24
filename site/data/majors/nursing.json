@@ -1,0 +1,108 @@
+{
+ "name": "Nursing",
+ "year": "2026–2027",
+ "checked": "December 24, 2026",
+ "core": {
+  "SC_INQUIRY": 2,
+  "WAC": 2,
+  "SPAC": 0
+ },
+ "coreAlso": {
+  "REASONING": [
+   "PSC 251"
+  ],
+  "CULT_CREAT": [
+   "PHL 240"
+  ],
+  "WRITING": [
+   "COH 102"
+  ],
+  "BEHAVIOR": [
+   "PSY 220"
+  ],
+  "COM_PL_SOC": [
+   "NUR 201"
+  ],
+  "DAT_DIG_LI": [
+   "STA 145",
+   "STA 147"
+  ],
+  "WAC": [
+   "NUR 251",
+   "NUR 342"
+  ],
+  "SC_INQUIRY": [
+   "BIO 266",
+   "CHM 251"
+  ],
+  "SC_INVEST": [
+   "BIO 267"
+  ]
+ },
+ "notes": [
+  "These are the Traditional BSN rules (day and evening/weekend), effective Fall 2026. The accelerated tracks differ; their sheets are in the same CSU file.",
+  "NUR courses follow admission to the nursing track, so a course being offered does not mean you can enroll in it yet.",
+  "For Core Curriculum, CSU recommends PSC 251, PHL 240, COH 102, PSY 220, NUR 201, and STA 145 or STA 147 for nursing majors.",
+  "You need 120 credits in total, with at least 42 at the 300 or 400 level."
+ ],
+ "groups": [
+  {
+   "title": "Science courses",
+   "courses": [
+    "BIO 264",
+    "BIO 265",
+    "BIO 266",
+    "BIO 267",
+    "BIO 268",
+    "BIO 269",
+    "CHM 251",
+    "CHM 252",
+    "CHM 256",
+    "CHM 257"
+   ]
+  },
+  {
+   "title": "Nursing courses, second year",
+   "courses": [
+    "NUR 230",
+    "NUR 231",
+    "NUR 243",
+    "NUR 244",
+    "NUR 249",
+    "NUR 251",
+    "NUR 260",
+    "NUR 261",
+    "NUR 262"
+   ]
+  },
+  {
+   "title": "Nursing courses, third year",
+   "courses": [
+    "NUR 331",
+    "NUR 332",
+    "NUR 333",
+    "NUR 342",
+    "NUR 351",
+    "NUR 352",
+    "NUR 353",
+    "NUR 362",
+    "NUR 363"
+   ]
+  },
+  {
+   "title": "Nursing courses, fourth year",
+   "courses": [
+    "NUR 400",
+    "NUR 401",
+    "NUR 421",
+    "NUR 422",
+    "NUR 431",
+    "NUR 432",
+    "NUR 442",
+    "NUR 450",
+    "NUR 462",
+    "NUR 465"
+   ]
+  }
+ ]
+}

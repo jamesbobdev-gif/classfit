@@ -35,7 +35,9 @@ const state = {
   view: 'degree',
   have: [], // completed course ids
   program: '',
-  groups: [], // major requirement groups pasted from the catalog
+  groups: [], // major requirement groups the student pasted
+  major: '', // name of a major picked from the list
+  majorDone: [], // group titles the student marked as covered
   coreNeed: {},
   coreDone: [],
 };
@@ -569,6 +571,8 @@ function restore() {
     state.have = Array.isArray(s.have) ? s.have : [];
     state.program = s.program || '';
     state.groups = Array.isArray(s.groups) ? s.groups : [];
+    state.major = typeof s.major === 'string' ? s.major : '';
+    state.majorDone = Array.isArray(s.majorDone) ? s.majorDone : [];
     state.coreNeed = s.coreNeed || {};
     state.coreDone = Array.isArray(s.coreDone) ? s.coreDone : [];
   } catch (e) { /* ignore a damaged save */ }

@@ -57,15 +57,21 @@
 
     <h2>Your major</h2>
     <div id="majorEmpty">
-      <p class="hint">CSU's catalog can't be read automatically, so bring your major in yourself, once: open your program in the <a href="https://catalog.csuohio.edu/" target="_blank" rel="noopener">CSU catalog</a>, select the whole page, copy, and paste it below.</p>
-      <textarea id="majorText" rows="5" placeholder="Paste your program's requirements page here"></textarea>
-      <button id="majorParse" class="btn primary">Read my requirements</button>
+      <label class="pickMajor"><span>Pick your major</span> <select id="majorPick"><option value="">Choose a major</option></select></label>
+      <p id="majorMsg" class="hint" role="status"></p>
+      <details class="busy" id="pasteMajor">
+        <summary>Paste your requirements instead</summary>
+        <p class="hint">Open your degree map or your program in the <a href="https://catalog.csuohio.edu/" target="_blank" rel="noopener">CSU catalog</a>, select everything, copy, and paste it below. Check the groups ClassFit makes against the original.</p>
+        <textarea id="majorText" rows="5" placeholder="Paste your requirements here"></textarea>
+        <button id="majorParse" class="btn primary">Read my requirements</button>
+      </details>
     </div>
+    <div id="majorInfo" class="majorInfo" hidden></div>
     <div id="majorGroups"></div>
-    <button id="majorClear" class="btn small" hidden>Remove these requirements</button>
+    <button id="majorClear" class="btn small" hidden>Change major</button>
 
     <h2>Core Curriculum</h2>
-    <p class="hint">Each category is counted as covered by one course unless you change the number. Your official audit in Stellic has the exact rules for your catalog year.</p>
+    <p class="hint">Each category starts at one course, or at the number on your major's degree map, and you can change it. Your official audit in Stellic has the exact rules for your catalog year.</p>
     <div id="coreGroups"></div>
   </section>
 </main>
